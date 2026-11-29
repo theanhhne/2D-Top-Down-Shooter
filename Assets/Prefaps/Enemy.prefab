@@ -266,9 +266,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 314e3b8e7c12c0440a2d41e3ce5c741e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  _speed: 1
+  _speed: 3.4
+  _speedVariance: 0.25
   _rotationSpeed: 100
-  _screenBorder: -30
   _knockbackDuration: 0.2
   _knockbackResistance: 0
   _maxKnockbackSpeed: 8
@@ -357,6 +357,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
   _currentHealth: 20
   _maximumHealth: 20
+  _showDamagePopup: 1
+  _fallbackHeadOffset: 0.6
+  _headReference: {fileID: 0}
   OnDied:
     m_PersistentCalls:
       m_Calls:
@@ -488,6 +491,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCollectableDrop
   _chanceOfCollectableDrop: 0.2
+  _lowAmmoDropChance: 0.6
+  _lowAmmoThreshold: 15
 --- !u!114 &8937265067196177566
 MonoBehaviour:
   m_ObjectHideFlags: 0

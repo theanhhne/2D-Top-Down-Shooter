@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField]
-    private float _speed;
+    private float _speed = 4f;
 
     [SerializeField]
     private float _rotationSpeed;

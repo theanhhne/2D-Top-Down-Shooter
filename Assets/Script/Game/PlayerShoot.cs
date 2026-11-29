@@ -9,13 +9,13 @@ public class PlayerShoot : MonoBehaviour
     private GameObject _bulletPrefab;
 
     [SerializeField]
-    private float _bulletSpeed;
+    private float _bulletSpeed = 12f;
 
     [SerializeField]
     private Transform _gunOffset;
 
     [SerializeField]
-    private float _timeBetweenShots;
+    private float _timeBetweenShots = 0.3f;
 
     private bool _fireContinuously;
     private bool _fireSingle;
@@ -27,14 +27,33 @@ public class PlayerShoot : MonoBehaviour
     [Header("Visual Effects")]
     [SerializeField] private MuzzleFlash _muzzleFlash;
 
+    [Header("Ammo System")]
+    [SerializeField] private int _maxAmmo = 80;
+    [SerializeField] private int _startingAmmo = 80;
+    [SerializeField] private int _ammoPerShot = 1;
+    private int _currentAmmo;
+
+    public int CurrentAmmo => _currentAmmo;
+    public int MaxAmmo => _maxAmmo;
+    public bool HasAmmo => _currentAmmo >= _ammoPerShot;
+
+    public event System.Action<int, int> OnAmmoChanged;
+
     [Header("Gun SFX")]
     [SerializeField] private AudioClip shootClip;
     [SerializeField, Range(0f, 1f)] private float shootVolume = 0.7f;
+
+    [Header("Reload SFX")]
+    [SerializeField] private AudioClip reloadClip;
+    [SerializeField, Range(0f, 1f)] private float reloadVolume = 0.7f;
 
     private AudioSource audioSource;
 
     private void Awake()
     {
+        _currentAmmo = _startingAmmo;
+        OnAmmoChanged?.Invoke(_currentAmmo, _maxAmmo);
+
         audioSource = GetComponent<AudioSource>();
 
         if (audioSource == null)
@@ -44,19 +63,60 @@ public class PlayerShoot : MonoBehaviour
         audioSource.spatialBlend = 0f;
     }
 
+    private void Start()
+    {
+        // Đảm bảo các listener khởi tạo muộn vẫn nhận được giá trị đạn ban đầu
+        OnAmmoChanged?.Invoke(_currentAmmo, _maxAmmo);
+    }
+
     void Update()
     {
         if (_fireContinuously || _fireSingle)
         {
+            if (!HasAmmo)
+            {
+                // Reset _fireSingle để click khi hết đạn không bị bắn bù khi vừa nhặt được đạn
+                _fireSingle = false;
+                return;
+            }
+
             float timeSinceLastFire = Time.time - _lastFireTime;
 
             if (timeSinceLastFire >= _timeBetweenShots)
             {
+                _currentAmmo = Mathf.Max(0, _currentAmmo - _ammoPerShot);
+                OnAmmoChanged?.Invoke(_currentAmmo, _maxAmmo);
+
                 FireBullet();
 
                 _lastFireTime = Time.time;
                 _fireSingle = false;
             }
+        }
+    }
+
+    public int AddAmmo(int amount)
+    {
+        if (amount <= 0) return 0;
+
+        int previousAmmo = _currentAmmo;
+        _currentAmmo = Mathf.Clamp(_currentAmmo + amount, 0, _maxAmmo);
+        int added = _currentAmmo - previousAmmo;
+
+        if (added > 0)
+        {
+            OnAmmoChanged?.Invoke(_currentAmmo, _maxAmmo);
+        }
+
+        return added;
+    }
+
+    public void PlayReloadSound()
+    {
+        if (reloadClip != null && audioSource != null)
+        {
+            audioSource.pitch = 1f;
+            audioSource.PlayOneShot(reloadClip, reloadVolume);
         }
     }
     public void AddBullets(int amount)

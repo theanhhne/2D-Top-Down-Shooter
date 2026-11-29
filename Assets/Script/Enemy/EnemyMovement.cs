@@ -7,6 +7,9 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField]
     private float _speed;
 
+    [SerializeField, Range(0f, 0.5f)]
+    private float _speedVariance = 0.25f;
+
     [SerializeField]
     private float _rotationSpeed;
 
@@ -24,12 +27,16 @@ public class EnemyMovement : MonoBehaviour
     private Vector2 _targetDirection;
     private float _changeDirectionCooldown;
     private Vector2 _knockbackVelocity;
+    private float _actualSpeed;
 
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         _playerAwarenessController = GetComponent<PlayerAwareness>();
         _targetDirection = transform.up;
+
+        float varianceMultiplier = 1f + Random.Range(-_speedVariance, _speedVariance);
+        _actualSpeed = _speed * varianceMultiplier;
     }
 
     private void FixedUpdate()
@@ -112,6 +119,6 @@ public class EnemyMovement : MonoBehaviour
 
     private void SetVelocity()
     {
-        _rigidbody.linearVelocity = (Vector2)transform.up * _speed + _knockbackVelocity;
+        _rigidbody.linearVelocity = (Vector2)transform.up * _actualSpeed + _knockbackVelocity;
     }
 }
