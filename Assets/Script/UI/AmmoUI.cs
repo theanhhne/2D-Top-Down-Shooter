@@ -81,7 +81,7 @@ public class AmmoUI : MonoBehaviour
 
         if (_ammoText != null)
         {
-            _ammoText.text = $"Ammo: {current}/{max}";
+            _ammoText.text = $"{current}/{max}";
         }
 
         if (shouldPunch && gameObject.activeInHierarchy)
