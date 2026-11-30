@@ -15,11 +15,6 @@ public class MuteAllButton : MonoBehaviour
     private void Awake()
     {
         button = GetComponent<Button>();
-
-        if (icon == null)
-            Debug.LogWarning("MuteAllButton: chưa gán ô Icon (kéo object con 'Image' vào).", this);
-        else if (icon.gameObject == gameObject)
-            Debug.LogWarning("MuteAllButton: ô Icon đang trỏ vào chính nút. Phải là Image con chứa hình loa.", this);
     }
 
     private void OnEnable()
@@ -35,9 +30,7 @@ public class MuteAllButton : MonoBehaviour
 
     private void Toggle()
     {
-        bool newState = !GameVolume.IsMuted;
-        GameVolume.SetMuted(newState);
-        Debug.Log($"MuteAllButton: đã bấm, muted = {newState}");
+        GameVolume.SetMuted(!GameVolume.IsMuted);
         Refresh();
     }
 

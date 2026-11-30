@@ -58,7 +58,12 @@ public static class GameVolume
 
         try
         {
-            RuntimeManager.GetBus(MasterBus).setMute(muted);
+            var bus = RuntimeManager.GetBus(MasterBus);
+
+            // Vừa mute vừa hạ volume Master về 0 cho chắc. Master không có slider riêng,
+            // còn Music/SFX là bus con nên vẫn giữ nguyên mức slider khi bật lại tiếng.
+            bus.setVolume(muted ? 0f : 1f);
+            bus.setMute(muted);
         }
         catch (BusNotFoundException e)
         {
