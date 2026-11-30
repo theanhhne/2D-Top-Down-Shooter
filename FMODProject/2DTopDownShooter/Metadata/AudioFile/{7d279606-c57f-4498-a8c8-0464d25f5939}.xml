@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{7d279606-c57f-4498-a8c8-0464d25f5939}">
+		<property name="assetPath">
+			<value>dragon-studio-gun-reload-511309.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.512</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{16369aa8-6ee4-473f-b2e3-4319ef580461}</destination>
+		</relationship>
+	</object>
+</objects>

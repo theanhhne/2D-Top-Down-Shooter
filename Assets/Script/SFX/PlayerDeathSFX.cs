@@ -1,30 +1,17 @@
-
+using FMODUnity;
 using UnityEngine;
 
 [RequireComponent(typeof(HealthController))]
 public class PlayerDeathSFX : MonoBehaviour
 {
-    [Header("Death Sound")]
-    [SerializeField] private AudioClip deathClip;
-
-    [SerializeField, Range(0f, 1f)]
-    private float volume = 0.9f;
+    [Header("FMOD")]
+    [SerializeField] private EventReference deathEvent; // event:/SFX/PlayerDeath
 
     private HealthController health;
-    private AudioSource audioSource;
 
     private void Awake()
     {
         health = GetComponent<HealthController>();
-
-        audioSource = GetComponent<AudioSource>();
-
-        if (audioSource == null)
-            audioSource = gameObject.AddComponent<AudioSource>();
-
-        audioSource.playOnAwake = false;
-        audioSource.loop = false;
-        audioSource.spatialBlend = 0f;
     }
 
     private void OnEnable()
@@ -44,7 +31,7 @@ public class PlayerDeathSFX : MonoBehaviour
 
     private void PlayDeathSound()
     {
-        if (deathClip != null)
-            audioSource.PlayOneShot(deathClip, volume);
+        if (!deathEvent.IsNull)
+            RuntimeManager.PlayOneShot(deathEvent, transform.position);
     }
 }

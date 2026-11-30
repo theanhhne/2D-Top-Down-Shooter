@@ -533,14 +533,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 393cd3ec398785d4ab3955763328f33c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySFX
-  idleOrMoveClip: {fileID: 8300000, guid: 0842844e1e6ecc143a1c34608086d04a, type: 3}
-  damageClip: {fileID: 8300000, guid: d364b080033bf3448ac17c6229fe443a, type: 3}
+  idleEvent:
+    Guid:
+      Data1: 1113352157
+      Data2: 1157026637
+      Data3: 690985636
+      Data4: -1118614418
+    Path: event:/Enemy/ZombieSound
+  damageEvent:
+    Guid:
+      Data1: 1736507451
+      Data2: 1157206758
+      Data3: 1375516319
+      Data4: -936035653
+    Path: event:/Enemy/ZombieDamaged
   player: {fileID: 0}
   maxHearingDistance: 15
-  minVolume: 0
-  maxVolume: 0.2
   soundInterval: 8
-  damageVolume: 0.4
 --- !u!114 &2982446505040597489
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,32 +1,16 @@
-
+using FMODUnity;
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource))]
 public class GunSFX : MonoBehaviour
 {
-    [Header("Gun Sound")]
-    [SerializeField] private AudioClip shootClip;
-
-    [Header("Settings")]
-    [SerializeField, Range(0f, 1f)]
-    private float volume = 0.7f;
-
-    private AudioSource audioSource;
-
-    private void Awake()
-    {
-        audioSource = GetComponent<AudioSource>();
-
-        audioSource.playOnAwake = false;
-        audioSource.loop = false;
-        audioSource.spatialBlend = 0f;
-    }
+    [Header("FMOD")]
+    [SerializeField] private EventReference shootEvent; // event:/SFX/GunShot
 
     public void PlayShootSound()
     {
-        if (shootClip == null)
+        if (shootEvent.IsNull)
             return;
 
-        audioSource.PlayOneShot(shootClip, volume);
+        RuntimeManager.PlayOneShot(shootEvent, transform.position);
     }
 }

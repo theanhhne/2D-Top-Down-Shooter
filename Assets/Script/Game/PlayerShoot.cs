@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using FMODUnity;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PlayerShoot : MonoBehaviour
@@ -39,28 +41,14 @@ public class PlayerShoot : MonoBehaviour
 
     public event System.Action<int, int> OnAmmoChanged;
 
-    [Header("Gun SFX")]
-    [SerializeField] private AudioClip shootClip;
-    [SerializeField, Range(0f, 1f)] private float shootVolume = 0.7f;
-
-    [Header("Reload SFX")]
-    [SerializeField] private AudioClip reloadClip;
-    [SerializeField, Range(0f, 1f)] private float reloadVolume = 0.7f;
-
-    private AudioSource audioSource;
+    [Header("FMOD SFX")]
+    [SerializeField] private EventReference shootEvent;   // event:/SFX/GunShot (pitch ngẫu nhiên cài trong FMOD)
+    [SerializeField] private EventReference reloadEvent;  // event:/SFX/Reload
 
     private void Awake()
     {
         _currentAmmo = _startingAmmo;
         OnAmmoChanged?.Invoke(_currentAmmo, _maxAmmo);
-
-        audioSource = GetComponent<AudioSource>();
-
-        if (audioSource == null)
-            audioSource = gameObject.AddComponent<AudioSource>();
-
-        audioSource.playOnAwake = false;
-        audioSource.spatialBlend = 0f;
     }
 
     private void Start()
@@ -113,12 +101,10 @@ public class PlayerShoot : MonoBehaviour
 
     public void PlayReloadSound()
     {
-        if (reloadClip != null && audioSource != null)
-        {
-            audioSource.pitch = 1f;
-            audioSource.PlayOneShot(reloadClip, reloadVolume);
-        }
+        if (!reloadEvent.IsNull)
+            RuntimeManager.PlayOneShot(reloadEvent, transform.position);
     }
+
     public void AddBullets(int amount)
     {
         _bulletCount = Mathf.Min(_bulletCount + amount, _maxBulletCount);
@@ -134,12 +120,9 @@ public class PlayerShoot : MonoBehaviour
    
     private void FireBullet()
     {
-        // Phát tiếng súng với pitch ngẫu nhiên (0.9 - 1.1) một lần cho mỗi lần bắn
-        if (shootClip != null && audioSource != null)
-        {
-            audioSource.pitch = Random.Range(0.9f, 1.1f);
-            audioSource.PlayOneShot(shootClip, shootVolume);
-        }
+        // Tiếng súng (FMOD) - pitch ngẫu nhiên đã đặt trong event
+        if (!shootEvent.IsNull)
+            RuntimeManager.PlayOneShot(shootEvent, transform.position);
 
         // Kích hoạt hiệu ứng tia lửa nòng súng
         if (_muzzleFlash != null)
@@ -175,11 +158,23 @@ public class PlayerShoot : MonoBehaviour
 
     private void OnAttack(InputValue inputValue)
     {
-        _fireContinuously = inputValue.isPressed;
-
         if (inputValue.isPressed)
         {
-             _fireSingle = true;
+            // Click trúng UI (nút Play/Restart/Home...) hoặc đang pause -> không bắn
+            if (Time.timeScale == 0f || IsPointerOverUI()) return;
+
+            _fireContinuously = true;
+            _fireSingle = true;
         }
+        else
+        {
+            // Nhả chuột thì luôn dừng bắn liên tục
+            _fireContinuously = false;
+        }
+    }
+
+    private static bool IsPointerOverUI()
+    {
+        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }
 }
