@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shooter
       objectReference: {fileID: 0}
+    - target: {fileID: 3745529238067366252, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+      propertyPath: _playerAwarenessDistance
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 5613179769214765491, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       propertyPath: m_Controller
       value: 
@@ -79,5 +83,51 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8738345425058002461}
   m_SourcePrefab: {fileID: 100100000, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+--- !u!1 &6866653190988315933 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+  m_PrefabInstance: {fileID: 9017870844636316154}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8738345425058002461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6866653190988315933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ec138fb11525644681f526d40216099, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShooterEnemyBehaviour
+  _preferredDistance: 6
+  _distanceTolerance: 1
+  _retreatSpeed: 2.5
+  _turnSpeed: 360
+  _fireRange: 10
+  _fireCooldown: 3
+  _aimTime: 1.4
+  _lockTime: 0.3
+  _aimTurnSpeed: 120
+  _beamDuration: 0.15
+  _afterFireTime: 0.35
+  _laserDamage: 15
+  _laserLength: 25
+  _muzzleOffset: 0.8
+  _beamWidth: 0.35
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 64
+  _laserLine: {fileID: 0}
+  _aimWidth: 0.06
+  _lockedWidth: 0.14
+  _aimColor: {r: 1, g: 0.1, b: 0.1, a: 0.45}
+  _lockedColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  _beamColor: {r: 1, g: 0.85, b: 0.85, a: 1}
+  _sortingOrder: 50
+  _attackTrigger: Attack

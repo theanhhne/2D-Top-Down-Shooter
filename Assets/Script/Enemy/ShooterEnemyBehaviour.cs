@@ -1,30 +1,55 @@
 using System.Collections;
 using UnityEngine;
 
-/// Shooter: tiến lại gần tới khoảng cách ưa thích, đứng lại nhìn player, lùi nếu player áp sát, và bắn theo chu kỳ.
-/// Dùng chung EnemyMovement có sẵn để đi tới; script này chỉ tắt EnemyMovement khi cần đứng/lùi/bắn.
+/// Shooter (laser): tiến lại gần tới khoảng cách ưa thích, đứng lại nhìn player, lùi nếu player áp sát.
+/// Mỗi chu kỳ: ngắm (tia đỏ mảnh quét theo player) -> khóa hướng (tia đậm, nhấp nháy, player kịp né)
+/// -> bắn (tia dày, sát thương tức thì) -> nghỉ.
+/// Dùng chung EnemyMovement có sẵn để đi tới; script này tắt EnemyMovement khi cần đứng/lùi/ngắm.
+/// Không cần prefab đạn. Tia laser là LineRenderer, tự tạo lúc chạy nếu bạn không gán.
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(HealthController))]
 [RequireComponent(typeof(EnemyMovement))]
 public class ShooterEnemyBehaviour : MonoBehaviour
 {
+    private enum LaserState { Off, Aim, Locked, Beam }
+
     [Header("Khoảng cách")]
     [SerializeField] private float _preferredDistance = 6f;
     [SerializeField] private float _distanceTolerance = 1f;
     [SerializeField] private float _retreatSpeed = 2.5f;
     [SerializeField] private float _turnSpeed = 360f;
 
-    [Header("Bắn")]
-    [SerializeField] private EnemyProjectile _projectilePrefab;
+    [Header("Chu kỳ bắn")]
     [SerializeField] private float _fireRange = 10f;
-    [SerializeField] private float _fireCooldown = 2f;
-    [Tooltip("Từ lúc bắt đầu anim Attack tới lúc đạn bay ra. Frame bắn là frame thứ 4 (0.25s ở 12 FPS).")]
-    [SerializeField] private float _fireDelay = 0.25f;
-    [Tooltip("Thời gian đứng yên sau khi bắn để anim giật súng chạy xong.")]
-    [SerializeField] private float _afterFireTime = 0.25f;
+    [SerializeField] private float _fireCooldown = 3f;
+    [Tooltip("Tổng thời gian ngắm (gồm cả thời gian khóa hướng ở cuối).")]
+    [SerializeField] private float _aimTime = 1.4f;
+    [Tooltip("Khoảng cuối của lúc ngắm mà tia đứng yên (player kịp né). Cũng là lúc chạy anim Attack, nên để ~0.25-0.3 cho khớp frame bắn.")]
+    [SerializeField] private float _lockTime = 0.3f;
+    [Tooltip("Tốc độ tia quét theo player (độ/giây). Càng thấp càng dễ né.")]
+    [SerializeField] private float _aimTurnSpeed = 120f;
+    [Tooltip("Thời gian tia dày hiển thị lúc bắn.")]
+    [SerializeField] private float _beamDuration = 0.15f;
+    [SerializeField] private float _afterFireTime = 0.35f;
+
+    [Header("Laser")]
+    [SerializeField] private float _laserDamage = 15f;
+    [SerializeField] private float _laserLength = 25f;
     [SerializeField] private float _muzzleOffset = 0.8f;
-    [SerializeField] private float _projectileDamage = 10f;
-    [SerializeField] private float _projectileSpeed = 8f;
+    [Tooltip("Độ rộng vùng trúng đòn khi bắn (bằng độ dày tia dày).")]
+    [SerializeField] private float _beamWidth = 0.35f;
+    [Tooltip("Layer tường chắn tia. Để Nothing nếu tia xuyên tường.")]
+    [SerializeField] private LayerMask _obstacleMask;
+
+    [Header("Hiển thị tia (không bắt buộc)")]
+    [Tooltip("Để trống: script tự tạo LineRenderer.")]
+    [SerializeField] private LineRenderer _laserLine;
+    [SerializeField] private float _aimWidth = 0.06f;
+    [SerializeField] private float _lockedWidth = 0.14f;
+    [SerializeField] private Color _aimColor = new Color(1f, 0.1f, 0.1f, 0.45f);
+    [SerializeField] private Color _lockedColor = new Color(1f, 0.1f, 0.1f, 1f);
+    [SerializeField] private Color _beamColor = new Color(1f, 0.85f, 0.85f, 1f);
+    [SerializeField] private int _sortingOrder = 50;
 
     [Header("Animator")]
     [SerializeField] private string _attackTrigger = "Attack";
@@ -39,6 +64,9 @@ public class ShooterEnemyBehaviour : MonoBehaviour
     private bool _dead;
     private float _cooldown;
 
+    private LaserState _laserState = LaserState.Off;
+    private Vector2 _aimDir = Vector2.up;
+
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
@@ -48,6 +76,7 @@ public class ShooterEnemyBehaviour : MonoBehaviour
         _player = EnemyBehaviourUtil.FindPlayer();
         _hasAttackTrigger = EnemyBehaviourUtil.HasParameter(_animator, _attackTrigger);
 
+        SetupLine();
         _health.OnDied.AddListener(HandleDied);
 
         // Lệch nhịp bắn đầu tiên để nhiều shooter không bắn cùng lúc.
@@ -57,6 +86,29 @@ public class ShooterEnemyBehaviour : MonoBehaviour
     private void OnDestroy()
     {
         if (_health != null) _health.OnDied.RemoveListener(HandleDied);
+        if (_laserLine != null && _laserLine.transform.parent == null) Destroy(_laserLine.gameObject);
+    }
+
+    private void OnDisable()
+    {
+        SetLaser(LaserState.Off);
+    }
+
+    private void SetupLine()
+    {
+        if (_laserLine == null)
+        {
+            // Không gắn làm con: LineRenderer dùng tọa độ thế giới, tránh bị ảnh hưởng bởi scale/xoay của enemy.
+            GameObject go = new GameObject("ShooterLaser");
+            _laserLine = go.AddComponent<LineRenderer>();
+            _laserLine.material = new Material(Shader.Find("Sprites/Default"));
+            _laserLine.numCapVertices = 4;
+        }
+
+        _laserLine.useWorldSpace = true;
+        _laserLine.positionCount = 2;
+        _laserLine.sortingOrder = _sortingOrder;
+        _laserLine.enabled = false;
     }
 
     private void FixedUpdate()
@@ -69,12 +121,11 @@ public class ShooterEnemyBehaviour : MonoBehaviour
 
         _cooldown -= Time.fixedDeltaTime;
 
-        // Đang bắn: đứng yên, vẫn xoay theo player.
+        // Đang ngắm/bắn: đứng yên. Việc xoay do FireRoutine lo (xoay theo hướng tia).
         if (_firing)
         {
             SetMovement(false);
             _rb.linearVelocity = Vector2.zero;
-            EnemyBehaviourUtil.FaceTowards(_rb, direction, _turnSpeed);
             return;
         }
 
@@ -93,37 +144,139 @@ public class ShooterEnemyBehaviour : MonoBehaviour
         EnemyBehaviourUtil.FaceTowards(_rb, direction, _turnSpeed);
         _rb.linearVelocity = tooClose ? -direction * _retreatSpeed : Vector2.zero;
 
-        if (_cooldown <= 0f && distance <= _fireRange)
+        if (_cooldown <= 0f && distance <= _fireRange && HasLineOfSight(direction, distance))
         {
-            StartCoroutine(FireRoutine());
+            StartCoroutine(FireRoutine(direction));
         }
     }
 
-    private IEnumerator FireRoutine()
+    // Có tường chắn giữa shooter và player thì không bắn.
+    private bool HasLineOfSight(Vector2 direction, float distance)
+    {
+        if (_obstacleMask.value == 0) return true;
+        return Physics2D.Raycast(_rb.position, direction, distance, _obstacleMask).collider == null;
+    }
+
+    private IEnumerator FireRoutine(Vector2 startDirection)
     {
         _firing = true;
         _cooldown = _fireCooldown;
+        _aimDir = startDirection;
+        SetLaser(LaserState.Aim);
 
-        if (_hasAttackTrigger) _animator.SetTrigger(_attackTrigger);
+        float aimTime = Mathf.Max(_aimTime, _lockTime);
 
-        yield return new WaitForSeconds(_fireDelay);
-        Shoot();
+        // 1) Ngắm: tia quét dần theo player, ở _lockTime cuối thì khóa hướng.
+        float t = 0f;
+        bool locked = false;
+        while (t < aimTime)
+        {
+            if (!locked && t >= aimTime - _lockTime)
+            {
+                locked = true;
+                SetLaser(LaserState.Locked);
+                if (_hasAttackTrigger) _animator.SetTrigger(_attackTrigger);
+            }
 
+            if (!locked && _player != null)
+            {
+                Vector2 toPlayer = (Vector2)_player.position - _rb.position;
+                if (toPlayer.sqrMagnitude > 0.0001f)
+                {
+                    float target = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg;
+                    float current = Mathf.Atan2(_aimDir.y, _aimDir.x) * Mathf.Rad2Deg;
+                    float next = Mathf.MoveTowardsAngle(current, target, _aimTurnSpeed * Time.fixedDeltaTime);
+                    _aimDir = new Vector2(Mathf.Cos(next * Mathf.Deg2Rad), Mathf.Sin(next * Mathf.Deg2Rad));
+                }
+            }
+
+            EnemyBehaviourUtil.FaceTowards(_rb, _aimDir, _turnSpeed);
+            _rb.linearVelocity = Vector2.zero;
+            t += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+
+        // 2) Bắn: sát thương tức thì dọc theo tia, tia dày hiện thoáng qua.
+        SetLaser(LaserState.Beam);
+        DealLaserDamage();
+        yield return new WaitForSeconds(_beamDuration);
+        SetLaser(LaserState.Off);
+
+        // 3) Nghỉ cho anim giật súng chạy xong.
         yield return new WaitForSeconds(_afterFireTime);
         _firing = false;
     }
 
-    private void Shoot()
+    private void GetBeam(out Vector2 origin, out Vector2 end, out float length)
     {
-        if (_projectilePrefab == null)
+        origin = _rb.position + _aimDir * _muzzleOffset;
+        length = _laserLength;
+
+        if (_obstacleMask.value != 0)
         {
-            Debug.LogError("ShooterEnemyBehaviour: chưa gán Projectile Prefab!", this);
-            return;
+            RaycastHit2D wall = Physics2D.Raycast(origin, _aimDir, _laserLength, _obstacleMask);
+            if (wall.collider != null) length = wall.distance;
         }
 
-        Vector2 position = (Vector2)transform.position + (Vector2)transform.up * _muzzleOffset;
-        EnemyProjectile projectile = Instantiate(_projectilePrefab, position, transform.rotation);
-        projectile.Launch(_projectileDamage, _projectileSpeed);
+        end = origin + _aimDir * length;
+    }
+
+    private void DealLaserDamage()
+    {
+        GetBeam(out Vector2 origin, out _, out float length);
+
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(origin, _beamWidth * 0.5f, _aimDir, length);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null) continue;
+
+            PlayerMovement player = hit.collider.GetComponentInParent<PlayerMovement>();
+            if (player == null) continue;
+
+            HealthController health = player.GetComponent<HealthController>();
+            if (health != null) health.TakeDamage(_laserDamage);
+            break; // chỉ trúng 1 lần mỗi phát
+        }
+    }
+
+    private void SetLaser(LaserState state)
+    {
+        _laserState = state;
+        if (_laserLine != null) _laserLine.enabled = state != LaserState.Off;
+    }
+
+    // Vẽ tia sau khi enemy đã xoay xong trong frame để tia không bị lệch.
+    private void LateUpdate()
+    {
+        if (_laserLine == null || _laserState == LaserState.Off) return;
+
+        GetBeam(out Vector2 origin, out Vector2 end, out _);
+        _laserLine.SetPosition(0, origin);
+        _laserLine.SetPosition(1, end);
+
+        float width;
+        Color color;
+        switch (_laserState)
+        {
+            case LaserState.Aim:
+                width = _aimWidth;
+                color = _aimColor;
+                break;
+            case LaserState.Locked:
+                width = _lockedWidth;
+                // Nhấp nháy để báo sắp bắn.
+                color = Color.Lerp(_lockedColor, Color.white, Mathf.PingPong(Time.time * 16f, 1f) * 0.5f);
+                break;
+            default:
+                width = _beamWidth;
+                color = _beamColor;
+                break;
+        }
+
+        _laserLine.startWidth = width;
+        _laserLine.endWidth = width;
+        _laserLine.startColor = color;
+        _laserLine.endColor = color;
     }
 
     private void SetMovement(bool on)
@@ -135,6 +288,7 @@ public class ShooterEnemyBehaviour : MonoBehaviour
     {
         _dead = true;
         StopAllCoroutines();
+        SetLaser(LaserState.Off);
         enabled = false;
     }
 }

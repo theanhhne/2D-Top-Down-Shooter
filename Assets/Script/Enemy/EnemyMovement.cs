@@ -22,18 +22,42 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField]
     private float _maxKnockbackSpeed = 6f;
 
+    [Header("Né vật cản")]
+    [Tooltip("Layer vật cản (Wall). Để Nothing thì tắt tính năng né.")]
+    [SerializeField]
+    private LayerMask _obstacleMask;
+
+    [Tooltip("Quãng nhìn trước (đơn vị) để phát hiện vật cản.")]
+    [SerializeField]
+    private float _avoidDistance = 1.2f;
+
+    [Tooltip("Bán kính quét. 0 = tự lấy theo collider của enemy.")]
+    [SerializeField]
+    private float _avoidRadius = 0f;
+
+    [Tooltip("Hết bị chặn vẫn giữ hướng né thêm chừng này giây, để không quay lại húc vật cản.")]
+    [SerializeField]
+    private float _avoidHold = 0.35f;
+
     private Rigidbody2D _rigidbody;
     private PlayerAwareness _playerAwarenessController;
     private Vector2 _targetDirection;
     private float _changeDirectionCooldown;
     private Vector2 _knockbackVelocity;
     private float _actualSpeed;
+    private Collider2D _collider;
+    private Vector2 _moveDirection;
+    private Vector2 _avoidDir;
+    private float _avoidTimer;
+    private int _avoidSign;
 
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         _playerAwarenessController = GetComponent<PlayerAwareness>();
+        _collider = GetComponent<Collider2D>();
         _targetDirection = transform.up;
+        _moveDirection = _targetDirection;
 
         float varianceMultiplier = 1f + Random.Range(-_speedVariance, _speedVariance);
         _actualSpeed = _speed * varianceMultiplier;
@@ -42,6 +66,7 @@ public class EnemyMovement : MonoBehaviour
     private void FixedUpdate()
     {
         UpdateTargetDirection();
+        _moveDirection = AvoidObstacles(_targetDirection);
         RotateTowardsTarget();
         _knockbackVelocity = Vector2.MoveTowards(_knockbackVelocity, Vector2.zero, (_maxKnockbackSpeed / _knockbackDuration) * Time.fixedDeltaTime);
         SetVelocity();
@@ -100,10 +125,63 @@ public class EnemyMovement : MonoBehaviour
 
     private void RotateTowardsTarget()
     {
-        Quaternion targetRotation = Quaternion.LookRotation(transform.forward, _targetDirection);
+        Quaternion targetRotation = Quaternion.LookRotation(transform.forward, _moveDirection);
         Quaternion rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
 
         _rigidbody.SetRotation(rotation);
+    }
+
+    // Quét về phía trước; nếu có vật cản thì bẻ hướng chạy trượt dọc theo vật cản.
+    // Chọn một bên rồi giữ bên đó cho tới khi thoát, nên không bị rung lắc hay đi vòng mãi.
+    private Vector2 AvoidObstacles(Vector2 desired)
+    {
+        if (_obstacleMask.value == 0 || desired.sqrMagnitude < 0.0001f)
+        {
+            _avoidTimer = 0f;
+            _avoidSign = 0;
+            return desired;
+        }
+
+        desired.Normalize();
+
+        float radius = _avoidRadius;
+        if (radius <= 0f)
+        {
+            radius = _collider != null
+                ? Mathf.Min(_collider.bounds.extents.x, _collider.bounds.extents.y) * 0.9f
+                : 0.4f;
+        }
+
+        bool holding = _avoidTimer > 0f;
+        Vector2 probe = holding ? _avoidDir : desired;
+
+        RaycastHit2D hit = Physics2D.CircleCast(_rigidbody.position, radius, probe, _avoidDistance, _obstacleMask);
+
+        if (hit.collider == null)
+        {
+            if (!holding)
+            {
+                _avoidSign = 0;
+                return desired;
+            }
+
+            _avoidTimer -= Time.fixedDeltaTime;
+            return _avoidDir;
+        }
+
+        Vector2 normal = hit.normal;
+        if (normal.sqrMagnitude < 0.01f) normal = -probe;
+
+        Vector2 tangent = Vector2.Perpendicular(normal);
+        if (_avoidSign == 0)
+        {
+            float dot = Vector2.Dot(tangent, desired);
+            _avoidSign = Mathf.Abs(dot) > 0.1f ? (dot > 0f ? 1 : -1) : (Random.value < 0.5f ? 1 : -1);
+        }
+
+        _avoidDir = (tangent * _avoidSign + normal * 0.35f).normalized;
+        _avoidTimer = _avoidHold;
+        return _avoidDir;
     }
 
     public void ApplyKnockback(Vector2 direction, float strength)
