@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -12,6 +11,10 @@ public class WaveManager : MonoBehaviour
 
     [Header("Boss Spawner")]
     [SerializeField] private EnemySpawner bossSpawner;
+
+    [Header("Special Enemy Rules (mỗi loại mob một dòng: số lượng theo từng wave)")]
+    [Tooltip("Mỗi phần tử = 1 loại mob (Shooter, Charger, Exploder...). Dùng spawner RIÊNG, không đặt chung với Normal/Strong/Boss.")]
+    [SerializeField] private SpecialEnemyRule[] specialRules;
 
     [Header("Normal Enemy Counts")]
     [SerializeField, Min(0)] private int wave1EnemyCount = 15;
@@ -43,6 +46,7 @@ public class WaveManager : MonoBehaviour
             int total = aliveEnemies;
             total += SumRemainingToSpawn(normalSpawners);
             total += SumRemainingToSpawn(strongMobSpawners);
+            total += SumRemainingToSpawnSpecial();
 
             if (bossSpawner != null)
             {
@@ -107,6 +111,7 @@ public class WaveManager : MonoBehaviour
             }
         }
 
+        ValidateSpecialRules();
         return true;
     }
 
@@ -159,8 +164,103 @@ public class WaveManager : MonoBehaviour
 
     StartSpawners(normalSpawners, normalCount);
     StartSpawners(strongMobSpawners, strongCount);
+    StartSpecialRules(currentWave);
     RefreshRemainingUI();
 }
+
+    // ---------- Special Enemy Rules ----------
+
+    private static bool RuleUsable(SpecialEnemyRule rule)
+    {
+        return rule != null && !rule.disabled && rule.spawners != null && rule.spawners.Length > 0;
+    }
+
+    // Kiểm tra cấu hình: spawner không được null và không được dùng chung với nhóm khác / rule khác.
+    private void ValidateSpecialRules()
+    {
+        if (specialRules == null) return;
+
+        var used = new System.Collections.Generic.HashSet<EnemySpawner>();
+        foreach (EnemySpawner s in normalSpawners) used.Add(s);
+        foreach (EnemySpawner s in strongMobSpawners) used.Add(s);
+        used.Add(bossSpawner);
+
+        foreach (SpecialEnemyRule rule in specialRules)
+        {
+            if (rule == null) continue;
+            rule.disabled = false;
+
+            if (rule.spawners == null || rule.spawners.Length == 0)
+            {
+                Debug.LogError($"Special rule '{rule.label}' chưa gán spawner, bỏ qua rule này.", this);
+                rule.disabled = true;
+                continue;
+            }
+
+            foreach (EnemySpawner spawner in rule.spawners)
+            {
+                if (spawner == null)
+                {
+                    Debug.LogError($"Special rule '{rule.label}' có spawner bị thiếu, bỏ qua rule này.", this);
+                    rule.disabled = true;
+                    break;
+                }
+
+                if (!used.Add(spawner))
+                {
+                    Debug.LogError(
+                        $"Special rule '{rule.label}': spawner '{spawner.name}' đang được dùng ở nhóm/rule khác, bỏ qua rule này.",
+                        this);
+                    rule.disabled = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    private void StartSpecialRules(int wave)
+    {
+        if (specialRules == null) return;
+
+        foreach (SpecialEnemyRule rule in specialRules)
+        {
+            if (!RuleUsable(rule)) continue;
+
+            int count = rule.GetCount(wave);
+            Debug.Log($"Wave {wave} | {rule.label}: {count}");
+            StartSpawners(rule.spawners, count);
+        }
+    }
+
+    private bool AnySpecialSpawning()
+    {
+        if (specialRules == null) return false;
+
+        foreach (SpecialEnemyRule rule in specialRules)
+        {
+            if (!RuleUsable(rule)) continue;
+
+            foreach (EnemySpawner spawner in rule.spawners)
+            {
+                if (spawner != null && spawner.IsSpawning) return true;
+            }
+        }
+
+        return false;
+    }
+
+    private int SumRemainingToSpawnSpecial()
+    {
+        if (specialRules == null) return 0;
+
+        int sum = 0;
+        foreach (SpecialEnemyRule rule in specialRules)
+        {
+            if (RuleUsable(rule)) sum += SumRemainingToSpawn(rule.spawners);
+        }
+
+        return sum;
+    }
 
     private static int SumRemainingToSpawn(EnemySpawner[] spawners)
     {
@@ -225,6 +325,7 @@ public class WaveManager : MonoBehaviour
         foreach (EnemySpawner spawner in strongMobSpawners)
             if (spawner.IsSpawning) return;
         if (bossSpawner.IsSpawning) return;
+        if (AnySpecialSpawning()) return;
         if (aliveEnemies > 0) return;
 
         if (IsBossWave(currentWave) && !bossSpawned)
@@ -270,5 +371,52 @@ public class WaveManager : MonoBehaviour
 
         waitingForNextWave = false;
         StartNextWave();
+    }
+}
+
+/// Cấu hình số lượng cho MỘT loại mob đặc biệt (Shooter, Charger, Exploder...).
+/// Số lượng wave W = overrideCounts[W - firstWave] nếu có, nếu không thì
+/// startCount + ((W - firstWave) / everyWaves) * addPerStep, tối đa maxCount.
+[System.Serializable]
+public class SpecialEnemyRule
+{
+    [Tooltip("Tên cho dễ nhìn, không ảnh hưởng gameplay.")]
+    public string label = "Enemy";
+
+    [Tooltip("Spawner ra loại mob này. Nhiều spawner thì tổng số mob được chia đều. Không đặt chung với Normal/Strong/Boss.")]
+    public EnemySpawner[] spawners;
+
+    [Tooltip("Wave đầu tiên loại này xuất hiện. Trước wave này số lượng = 0.")]
+    [Min(1)] public int firstWave = 1;
+
+    [Tooltip("Số lượng ở wave đầu tiên (theo công thức).")]
+    [Min(0)] public int startCount = 1;
+
+    [Tooltip("Mỗi lần tăng, cộng thêm bao nhiêu con.")]
+    [Min(0)] public int addPerStep = 1;
+
+    [Tooltip("Cứ bao nhiêu wave thì tăng một lần.")]
+    [Min(1)] public int everyWaves = 2;
+
+    [Tooltip("Trần số lượng của công thức (không áp cho Override Counts).")]
+    [Min(0)] public int maxCount = 10;
+
+    [Tooltip("Tùy chọn: số lượng chỉ định cho từng wave bắt đầu từ First Wave. " +
+             "Phần tử 0 = First Wave, phần tử 1 = wave kế tiếp... Hết danh sách thì quay về công thức.")]
+    public int[] overrideCounts;
+
+    [System.NonSerialized] public bool disabled;
+
+    public int GetCount(int wave)
+    {
+        if (wave < firstWave) return 0;
+
+        int index = wave - firstWave;
+
+        if (overrideCounts != null && index < overrideCounts.Length)
+            return Mathf.Max(0, overrideCounts[index]);
+
+        int count = startCount + (index / Mathf.Max(1, everyWaves)) * addPerStep;
+        return Mathf.Clamp(count, 0, maxCount);
     }
 }

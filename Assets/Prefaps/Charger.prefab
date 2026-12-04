@@ -42,15 +42,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7379402465886037157, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 7379402465886037157, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 7379402465886037157, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 7379402465886037157, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -99,5 +99,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6478122236056839479}
   m_SourcePrefab: {fileID: 100100000, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+--- !u!1 &8606174175086631903 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+  m_PrefabInstance: {fileID: 6125437155262244664}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-6478122236056839479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8606174175086631903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f47ac1d18e40774a87802c0da242334, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChargerEnemyBehaviour
+  _triggerRange: 7
+  _minTriggerRange: 2.5
+  _cooldown: 3
+  _windupTime: 0.5
+  _lockTime: 0.2
+  _turnSpeed: 540
+  _lungeSpeed: 14
+  _lungeDuration: 0.35
+  _recoverTime: 0.6
+  _normalDamage: 15
+  _lungeDamage: 25
+  _warningIcon: {fileID: 0}
+  _iconOffset: 1.1
+  _warningLane: {fileID: 0}
+  _laneLength: 4.5
+  _laneWidth: 1
+  _laneStartOffset: 0.4
+  _attackTrigger: Attack

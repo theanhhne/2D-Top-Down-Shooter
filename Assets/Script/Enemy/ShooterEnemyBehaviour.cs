@@ -50,6 +50,8 @@ public class ShooterEnemyBehaviour : MonoBehaviour
     [SerializeField] private Color _lockedColor = new Color(1f, 0.1f, 0.1f, 1f);
     [SerializeField] private Color _beamColor = new Color(1f, 0.85f, 0.85f, 1f);
     [SerializeField] private int _sortingOrder = 50;
+    [Tooltip("Sorting Layer của tia. Phải nằm TRÊN layer Background thì mới thấy được (layer Default nằm dưới cùng).")]
+    [SerializeField] private string _sortingLayerName = "Enemy";
 
     [Header("Animator")]
     [SerializeField] private string _attackTrigger = "Attack";
@@ -107,6 +109,7 @@ public class ShooterEnemyBehaviour : MonoBehaviour
 
         _laserLine.useWorldSpace = true;
         _laserLine.positionCount = 2;
+        if (!string.IsNullOrEmpty(_sortingLayerName)) _laserLine.sortingLayerName = _sortingLayerName;
         _laserLine.sortingOrder = _sortingOrder;
         _laserLine.enabled = false;
     }
