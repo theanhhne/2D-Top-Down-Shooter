@@ -54,6 +54,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 15
   Length: 5376
+--- !u!114 &-5072008052903746281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/menubackground
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/menubackground
+  Guid:
+    Data1: 1984176968
+    Data2: 1303060113
+    Data3: 34661806
+    Data4: -1713845091
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 45000
 --- !u!114 &-4315718722751031612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,18 +95,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
   Path: event:/Enemy/ZombieDamaged
   Guid:
-    Data1: 1736507451
-    Data2: 1157206758
-    Data3: 1375516319
-    Data4: -936035653
+    Data1: 1569198262
+    Data2: 1284952052
+    Data3: 1074230913
+    Data4: 254357291
   Banks:
   - {fileID: -83131345466553967}
   IsStream: 0
-  Is3D: 1
+  Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
-  MaxDistance: 15
+  MaxDistance: 20
   Length: 444
 --- !u!114 &-1334518563839925171
 MonoBehaviour:
@@ -123,10 +150,10 @@ MonoBehaviour:
   Path: FMODProject/2DTopDownShooter/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639316524769104960
+  lastModified: 639317067268503822
   FileSizes:
   - Name: Desktop
-    Value: 223648
+    Value: 2476704
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -151,13 +178,15 @@ MonoBehaviour:
   - {fileID: -5803271580667934648}
   - {fileID: -1334518563839925171}
   - {fileID: 1129426841363931724}
+  - {fileID: -5072008052903746281}
+  - {fileID: 25935510324632988}
   EditorParameters: []
   MasterBanks:
   - {fileID: -83131345466553967}
   StringsBanks:
   - {fileID: 6364501511238190349}
   cacheVersion: 132096
-  cacheTime: 639316524769127097
+  cacheTime: 639317067268524106
   SerializableEventsDict:
   - key: event:/Player/reload-gun-sound_CpHCnmK
     index: 0
@@ -173,6 +202,37 @@ MonoBehaviour:
     index: 5
   - key: event:/Music/background
     index: 6
+  - key: event:/Music/menubackground
+    index: 7
+  - key: event:/UI/universfield-click-button-140881
+    index: 8
+--- !u!114 &25935510324632988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/universfield-click-button-140881
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/universfield-click-button-140881
+  Guid:
+    Data1: -1947591264
+    Data2: 1161316671
+    Data3: 1201173940
+    Data4: -1451940355
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 496
 --- !u!114 &1129426841363931724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,8 +329,8 @@ MonoBehaviour:
   Path: FMODProject/2DTopDownShooter/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639316524769127097
+  lastModified: 639317067268524106
   FileSizes:
   - Name: Desktop
-    Value: 1204
+    Value: 1326
   Exists: 1

@@ -49,6 +49,7 @@ public class PauseMenu : MonoBehaviour
     // Nút Pause trên màn hình
     public void OpenPauseMenu()
 {
+    if (GameManager.IsGameOver) return;
     if (isPaused || isLoadingScene)
         return;
 

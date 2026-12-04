@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{2a484a0d-8dd4-4997-a89c-e13a371bb331}">
+		<property name="assetPath">
+			<value>vaitsez-shooting-shooter-game-music-578993.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>166.80000000000001</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{16369aa8-6ee4-473f-b2e3-4319ef580461}</destination>
+		</relationship>
+	</object>
+</objects>

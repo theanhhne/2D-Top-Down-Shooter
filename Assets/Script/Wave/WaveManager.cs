@@ -26,6 +26,7 @@ public class WaveManager : MonoBehaviour
     [Header("Boss Scaling")]
     [SerializeField, Min(1)] private int bossEveryWaves = 5;
     [SerializeField, Min(1)] private float bossHealthPerMilestone = 500f;
+    [SerializeField, Min(0)] private float bossBaseDamage = 30f;
     [SerializeField, Min(0)] private float bossDamagePerMilestone = 10f;
 
     [Header("Wave Settings")]
@@ -35,6 +36,27 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private WaveUI waveUI;
 
     public int CurrentWave => currentWave;
+    public int RemainingEnemies
+    {
+        get
+        {
+            int total = aliveEnemies;
+            total += SumRemainingToSpawn(normalSpawners);
+            total += SumRemainingToSpawn(strongMobSpawners);
+
+            if (bossSpawner != null)
+            {
+                total += bossSpawner.RemainingToSpawn;
+            }
+
+            if (currentWave > 0 && IsBossWave(currentWave) && !bossSpawned)
+            {
+                total++;
+            }
+
+            return total;
+        }
+    }
 
     private int currentWave;
     private int aliveEnemies;
@@ -137,7 +159,32 @@ public class WaveManager : MonoBehaviour
 
     StartSpawners(normalSpawners, normalCount);
     StartSpawners(strongMobSpawners, strongCount);
+    RefreshRemainingUI();
 }
+
+    private static int SumRemainingToSpawn(EnemySpawner[] spawners)
+    {
+        if (spawners == null) return 0;
+
+        int sum = 0;
+        foreach (EnemySpawner spawner in spawners)
+        {
+            if (spawner != null)
+            {
+                sum += spawner.RemainingToSpawn;
+            }
+        }
+
+        return sum;
+    }
+
+    private void RefreshRemainingUI()
+    {
+        if (waveUI != null)
+        {
+            waveUI.UpdateRemainingEnemies(RemainingEnemies);
+        }
+    }
 
     private void StartSpawners(EnemySpawner[] spawners, int totalEnemies)
     {
@@ -159,6 +206,7 @@ public class WaveManager : MonoBehaviour
     public void OnEnemyDied(EnemyWaveMember enemy)
     {
         aliveEnemies = Mathf.Max(0, aliveEnemies - 1);
+        RefreshRemainingUI();
         CheckWaveComplete();
     }
 
@@ -183,7 +231,7 @@ public class WaveManager : MonoBehaviour
         {
             int milestone = currentWave / bossEveryWaves;
             float bossHealth = milestone * bossHealthPerMilestone;
-            float bossDamage = milestone * bossDamagePerMilestone;
+            float bossDamage = bossBaseDamage + (milestone - 1) * bossDamagePerMilestone;
 
             bossSpawned = true;
 
@@ -193,6 +241,7 @@ public class WaveManager : MonoBehaviour
             );
 
             bossSpawner.StartBoss(this, bossHealth, bossDamage);
+            RefreshRemainingUI();
             return;
         }
 

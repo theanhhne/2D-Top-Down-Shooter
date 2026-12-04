@@ -542,10 +542,10 @@ MonoBehaviour:
     Path: event:/Enemy/ZombieSound
   damageEvent:
     Guid:
-      Data1: 1736507451
-      Data2: 1157206758
-      Data3: 1375516319
-      Data4: -936035653
+      Data1: 1569198262
+      Data2: 1284952052
+      Data3: 1074230913
+      Data4: 254357291
     Path: event:/Enemy/ZombieDamaged
   player: {fileID: 0}
   maxHearingDistance: 15

@@ -152,4 +152,20 @@ _rigidbody.linearVelocity = moveDirection * (_speed * _speedMultiplier);
         TutorialManager.Instance?.NotifyMovement();
     }
 }
+    private void OnDisable()
+{
+    _movementInput = Vector2.zero;
+    _smoothedMovementInput = Vector2.zero;
+    _movementInputSmoothVelocity = Vector2.zero;
+
+    if (_rigidbody != null)
+    {
+        _rigidbody.linearVelocity = Vector2.zero;
+    }
+
+    if (_animator != null)
+    {
+        _animator.SetBool("IsMoving", false);
+    }
+}
 }

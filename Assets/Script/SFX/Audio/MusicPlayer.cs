@@ -1,9 +1,10 @@
-using FMOD.Studio;
+using System.Collections;
 using FMODUnity;
 using UnityEngine;
 
-/// Phát background music bằng FMOD. Đặt 1 object trong mỗi scene (Main Menu, Game).
-/// Muốn nhạc đổi theo wave / boss: tạo parameter "Intensity" trong FMOD Studio rồi gọi SetIntensity.
+/// Đặt 1 object có component này trong MỖI scene (Main Menu, Game) và chọn bài nhạc của scene đó.
+/// Nó chỉ "báo" cho MusicManager (persistent) biết bài nào cần phát; MusicManager lo crossfade.
+/// Giữ nguyên tên field cũ (musicEvent, intensityParameter) nên scene Game không bị mất dữ liệu.
 public class MusicPlayer : MonoBehaviour
 {
     public static MusicPlayer Instance { get; private set; }
@@ -11,35 +12,42 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField] private EventReference musicEvent;
     [SerializeField] private string intensityParameter = "Intensity";
 
-    private EventInstance instance;
+    [Header("Chuyển nhạc")]
+    [Tooltip("Thời gian nhạc scene này fade-in (giây)")]
+    [SerializeField] private float fadeInDuration = 1.5f;
+    [Tooltip("Thời gian bài nhạc scene trước fade-out (giây)")]
+    [SerializeField] private float crossfadeDuration = 1.5f;
 
     private void Awake()
     {
         Instance = this;
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
-        if (musicEvent.IsNull) return;
-        instance = RuntimeManager.CreateInstance(musicEvent);
-        instance.start();
+        if (musicEvent.IsNull) yield break;
+
+        // Chờ FMOD load xong bank, tránh lỗi event not found khi vào scene quá sớm
+        while (!RuntimeManager.HaveAllBanksLoaded)
+            yield return null;
+
+        MusicManager manager = MusicManager.Instance;
+        if (manager == null) yield break;
+
+        manager.IntensityParameter = intensityParameter;
+        manager.Play(musicEvent, fadeInDuration, crossfadeDuration);
     }
 
-    // Có thể nối thẳng vào UnityEvent (WaveUI...) trong Inspector
+    // Vẫn nối được vào UnityEvent (WaveUI...) trong Inspector như trước
     public void SetIntensity(float value)
     {
-        if (instance.isValid())
-            instance.setParameterByName(intensityParameter, value);
+        MusicManager manager = MusicManager.Instance;
+        if (manager != null) manager.SetIntensity(value);
     }
 
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
-
-        if (instance.isValid())
-        {
-            instance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            instance.release();
-        }
+        // KHÔNG stop nhạc ở đây: MusicManager sẽ crossfade sang bài của scene mới.
     }
 }

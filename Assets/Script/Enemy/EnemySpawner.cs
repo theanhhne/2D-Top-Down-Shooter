@@ -17,6 +17,7 @@ public class EnemySpawner : MonoBehaviour
     private float _bossDamage;
 
     public bool IsSpawning => _isSpawning;
+    public int RemainingToSpawn => _remainingToSpawn;
 
     public void StartWave(int enemyCount, WaveManager manager)
     {

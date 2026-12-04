@@ -10,6 +10,9 @@ public class WaveUI : MonoBehaviour
     [SerializeField] private float _wavePunchScale = 1.4f;
     [SerializeField] private float _wavePunchDuration = 0.35f;
 
+    [Header("Remaining Enemies")]
+    [SerializeField] private TMP_Text enemiesText;
+
     [Header("Boss Warning")]
     [SerializeField] private GameObject bossWarning;
     [SerializeField] private float bossShowDuration = 3f;
@@ -91,6 +94,13 @@ public class WaveUI : MonoBehaviour
         }
         waveText.text = $"WAVE {wave}";
         waveText.gameObject.SetActive(true);
+    }
+
+    public void UpdateRemainingEnemies(int count)
+    {
+        if (enemiesText == null) return;
+
+        enemiesText.text = $"ENEMIES: {count}";
     }
 
     private IEnumerator WavePunchRoutine()
