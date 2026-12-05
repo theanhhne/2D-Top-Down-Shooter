@@ -11,10 +11,16 @@ public class Bullet : MonoBehaviour
     private GameObject _hitEffectPrefab;
 
     private Camera _camera;
+    private int _wallLayer;
 
     private void Awake()
     {
-        _camera = Camera.main;    
+        _camera = Camera.main;
+        _wallLayer = LayerMask.NameToLayer("Wall");
+
+        // Đạn nhanh không bị lọt qua collider mỏng giữa 2 bước vật lý.
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb != null) rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
     }
 
     private void Update()
@@ -24,6 +30,18 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        // Đạn chạm tường/bụi (layer Wall) thì biến mất.
+        if (collision.gameObject.layer == _wallLayer)
+        {
+            if (_hitEffectPrefab != null)
+            {
+                Instantiate(_hitEffectPrefab, transform.position, Quaternion.identity);
+            }
+
+            Destroy(gameObject);
+            return;
+        }
+
         EnemyMovement enemyMovement = collision.GetComponent<EnemyMovement>();
         if (enemyMovement != null)
         {

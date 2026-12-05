@@ -268,7 +268,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   _speed: 3.4
   _speedVariance: 0.25
-  _rotationSpeed: 100
+  _rotationSpeed: 360
   _knockbackDuration: 0.2
   _knockbackResistance: 0
   _maxKnockbackSpeed: 8
@@ -277,7 +277,9 @@ MonoBehaviour:
     m_Bits: 64
   _avoidDistance: 2
   _avoidRadius: 0
-  _avoidHold: 0.35
+  _avoidHold: 0.6
+  _avoidTurnMultiplier: 3
+  _minTurnSpeedFactor: 0.1
 --- !u!114 &3745529238067366252
 MonoBehaviour:
   m_ObjectHideFlags: 0

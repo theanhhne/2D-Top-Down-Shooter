@@ -39,6 +39,14 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField]
     private float _avoidHold = 0.35f;
 
+    [Tooltip("Nhân tốc độ quay khi đang né vật cản.")]
+    [SerializeField]
+    private float _avoidTurnMultiplier = 3f;
+
+    [Tooltip("Tốc độ tối thiểu (tỉ lệ) khi mũi chưa quay đúng hướng. 0.1 = vẫn nhích chậm.")]
+    [SerializeField, Range(0f, 1f)]
+    private float _minTurnSpeedFactor = 0.1f;
+
     private Rigidbody2D _rigidbody;
     private PlayerAwareness _playerAwarenessController;
     private Vector2 _targetDirection;
@@ -126,7 +134,9 @@ public class EnemyMovement : MonoBehaviour
     private void RotateTowardsTarget()
     {
         Quaternion targetRotation = Quaternion.LookRotation(transform.forward, _moveDirection);
-        Quaternion rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
+        // Đang né vật cản thì quay nhanh hơn để mũi kịp hướng theo hướng né.
+        float turnSpeed = _rotationSpeed * (_avoidTimer > 0f ? _avoidTurnMultiplier : 1f);
+        Quaternion rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed * Time.fixedDeltaTime);
 
         _rigidbody.SetRotation(rotation);
     }
@@ -197,6 +207,10 @@ public class EnemyMovement : MonoBehaviour
 
     private void SetVelocity()
     {
-        _rigidbody.linearVelocity = (Vector2)transform.up * _actualSpeed + _knockbackVelocity;
+        // Giảm tốc khi mũi chưa quay đúng hướng muốn đi, tránh lao thẳng vào vật cản trong lúc đang quay.
+        float alignment = Vector2.Dot((Vector2)transform.up, _moveDirection.normalized);
+        float speedFactor = Mathf.Clamp(alignment, _minTurnSpeedFactor, 1f);
+
+        _rigidbody.linearVelocity = (Vector2)transform.up * (_actualSpeed * speedFactor) + _knockbackVelocity;
     }
 }

@@ -101,6 +101,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8360000434663063667, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+      propertyPath: _rotationSpeed
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 8360000434663063667, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       propertyPath: _speedVariance
       value: 0
       objectReference: {fileID: 0}
