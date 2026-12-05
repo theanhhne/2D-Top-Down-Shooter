@@ -103,7 +103,7 @@ public class TutorialManager : MonoBehaviour
                 nextButton.GetComponentInChildren<TMP_Text>();
 
             if (buttonText != null)
-                buttonText.text = "Hoàn thành";
+                buttonText.text = "NEXT";
         }
     }
 

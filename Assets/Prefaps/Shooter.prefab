@@ -32,6 +32,10 @@ PrefabInstance:
       propertyPath: _maximumHealth
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 5286250398577420720, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+      propertyPath: _showDamagePopup
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5613179769214765491, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       propertyPath: m_Controller
       value: 

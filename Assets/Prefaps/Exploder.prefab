@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 09bb62e4ec3b99a43ab24e2c4a951b28, type: 2}
+    - target: {fileID: 2043899865869307528, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: _showDamagePopup
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2379409930514245451, guid: d904807fb59009a47b21329f7553dda6, type: 3}
       propertyPath: _speed
       value: 4
