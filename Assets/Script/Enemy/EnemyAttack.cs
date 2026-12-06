@@ -12,6 +12,8 @@ public class EnemyAttack : MonoBehaviour
 
     private void OnCollisionStay2D(Collision2D collision)
     {
+         if (_damageAmount <= 0f)
+        return; 
         if (!collision.gameObject.TryGetComponent<PlayerMovement>(out _))
             return;
 

@@ -1,4 +1,3 @@
-
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +5,16 @@ using UnityEngine.UI;
 public class TutorialManager : MonoBehaviour
 {
     private const string TutorialCompletedKey = "TutorialCompleted";
+
+    // Các bước tutorial
+    private const int StepMove = 0;
+    private const int StepShoot = 1;
+    private const int StepSurvive = 2;
+    private const int StepCollectable = 3;
+
+    // Từ bước này trở đi, nút Next đổi thành "Hoàn thành" và bấm sẽ đóng tutorial.
+    // (Bước Collectable chỉ hiện khi vật phẩm thật sự xuất hiện nên không đi tới bằng Next.)
+    private const int LastManualStep = StepSurvive;
 
     public static TutorialManager Instance { get; private set; }
 
@@ -21,6 +30,10 @@ public class TutorialManager : MonoBehaviour
 
     [Tooltip("Bật để test lại tutorial dù đã hoàn thành trước đó.")]
     [SerializeField] private bool forceShowTutorial = false;
+
+    [Header("Chữ trên nút Next")]
+    [SerializeField] private string nextLabel = "Next";
+    [SerializeField] private string finishLabel = "Finish";
 
     private int currentStep;
     private bool tutorialActive;
@@ -45,20 +58,18 @@ public class TutorialManager : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Debug.LogError(
-                "Có nhiều hơn một TutorialManager trong scene!",
-                this
-            );
-
+            Debug.LogError("Có nhiều hơn một TutorialManager trong scene!", this);
             enabled = false;
             return;
         }
 
         Instance = this;
 
+        // Next: sang bước kế tiếp (bước cuối thì đóng tutorial).
         if (nextButton != null)
-            nextButton.onClick.AddListener(FinishTutorial);
+            nextButton.onClick.AddListener(NextStep);
 
+        // Skip: đóng tutorial ngay.
         if (skipButton != null)
             skipButton.onClick.AddListener(FinishTutorial);
 
@@ -69,8 +80,7 @@ public class TutorialManager : MonoBehaviour
         if (!enableTutorial)
             return;
 
-        // Nếu đã hoàn thành thì không hiện lại,
-        // trừ khi đang bật chế độ test.
+        // Nếu đã hoàn thành thì không hiện lại, trừ khi đang bật chế độ test.
         if (!forceShowTutorial &&
             PlayerPrefs.GetInt(TutorialCompletedKey, 0) == 1)
         {
@@ -78,7 +88,7 @@ public class TutorialManager : MonoBehaviour
         }
 
         tutorialActive = true;
-        currentStep = 0;
+        currentStep = StepMove;
 
         if (tutorialPanel != null)
             tutorialPanel.SetActive(true);
@@ -99,52 +109,66 @@ public class TutorialManager : MonoBehaviour
 
         if (nextButton != null)
         {
-            TMP_Text buttonText =
-                nextButton.GetComponentInChildren<TMP_Text>();
+            TMP_Text buttonText = nextButton.GetComponentInChildren<TMP_Text>();
 
             if (buttonText != null)
-                buttonText.text = "NEXT";
+                buttonText.text = currentStep >= LastManualStep ? finishLabel : nextLabel;
         }
     }
 
-    // Bước 1: Người chơi bắt đầu di chuyển.
+    // Bấm Next: sang bước kế tiếp, hoặc đóng tutorial nếu đã tới bước cuối.
+    private void NextStep()
+    {
+        if (!tutorialActive)
+            return;
+
+        if (currentStep >= LastManualStep)
+        {
+            FinishTutorial();
+            return;
+        }
+
+        currentStep++;
+        ShowCurrentStep();
+    }
+
+    // Bước 1 -> 2: Người chơi bắt đầu di chuyển.
     public void NotifyMovement()
     {
-        if (!tutorialActive || currentStep != 0)
+        if (!tutorialActive || currentStep != StepMove)
             return;
 
-        currentStep = 1;
+        currentStep = StepShoot;
         ShowCurrentStep();
     }
 
-    // Bước 2: Người chơi thực sự bắn đạn.
+    // Bước 2 -> 3: Người chơi thực sự bắn đạn.
     public void NotifyShot()
     {
-        if (!tutorialActive || currentStep != 1)
+        if (!tutorialActive || currentStep != StepShoot)
             return;
 
-        currentStep = 2;
+        currentStep = StepSurvive;
         ShowCurrentStep();
     }
 
-    // Bước 4: Collectable xuất hiện.
-    // Chuyển thẳng sang hướng dẫn nhặt vật phẩm.
+    // Collectable xuất hiện: chuyển thẳng sang hướng dẫn nhặt vật phẩm.
     public void NotifyCollectableSpawned()
     {
-        if (!tutorialActive || currentStep == 3)
+        if (!tutorialActive || currentStep == StepCollectable)
             return;
 
-        currentStep = 3;
+        currentStep = StepCollectable;
         ShowCurrentStep();
     }
 
     public void NotifyCollectablePickedUp()
-{
-    if (!tutorialActive || currentStep != 3)
-        return;
+    {
+        if (!tutorialActive || currentStep != StepCollectable)
+            return;
 
-    FinishTutorial();
-}
+        FinishTutorial();
+    }
 
     public void FinishTutorial()
     {
@@ -167,7 +191,7 @@ public class TutorialManager : MonoBehaviour
     private void OnDestroy()
     {
         if (nextButton != null)
-            nextButton.onClick.RemoveListener(FinishTutorial);
+            nextButton.onClick.RemoveListener(NextStep);
 
         if (skipButton != null)
             skipButton.onClick.RemoveListener(FinishTutorial);
