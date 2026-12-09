@@ -47,7 +47,7 @@ public class Bullet : MonoBehaviour
         {
             enemyMovement.ApplyKnockback(transform.up, _knockbackStrength);
             HealthController healthController = collision.GetComponent<HealthController>();
-            healthController.TakeDamage(10);
+            healthController.TakeDamage(10 + PlayerStats.DamageBonus);
 
             if (_hitEffectPrefab != null)
             {

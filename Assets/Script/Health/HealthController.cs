@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -16,6 +15,8 @@ public class HealthController : MonoBehaviour
 
     public float RemainingHealthPercentage =>
         _maximumHealth > 0f ? _currentHealth / _maximumHealth : 0f;
+
+    public float MaximumHealth => _maximumHealth;
 
     public bool IsInvincible { get; set; }
 

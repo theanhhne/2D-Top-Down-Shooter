@@ -47,6 +47,12 @@ public class PlayerShoot : MonoBehaviour
 
     private void Awake()
     {
+        _maxAmmo += PlayerStats.AmmoBonus;
+        _startingAmmo += PlayerStats.AmmoBonus;
+
+        float baseRate = 1f / _timeBetweenShots;
+        _timeBetweenShots = 1f / (baseRate + PlayerStats.FireRateBonus);
+
         _currentAmmo = _startingAmmo;
         OnAmmoChanged?.Invoke(_currentAmmo, _maxAmmo);
     }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7759781077320357832}
   - component: {fileID: 8579505734174697771}
   - component: {fileID: 3093759037477740419}
+  - component: {fileID: 6372076392330814923}
   m_Layer: 0
   m_Name: Coin Collectable
   m_TagString: Untagged
@@ -106,6 +107,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83216a5cc76da3b4fa8e421edb0ad96d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
+--- !u!114 &6372076392330814923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2247524933403776140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 160286c6b9eefad40bdb84b9ed7e760f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinMagnet
+  _baseRadius: 0
+  _pullSpeed: 10
+  _closeSpeedBoost: 1.5
 --- !u!1 &5779752288182437875
 GameObject:
   m_ObjectHideFlags: 0

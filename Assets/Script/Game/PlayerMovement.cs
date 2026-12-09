@@ -43,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
         _rigidbody = GetComponent<Rigidbody2D>();
         _camera = Camera.main;
         _animator = GetComponent<Animator>();
+        _speed += PlayerStats.SpeedBonus;
     }
 
     private void FixedUpdate()
