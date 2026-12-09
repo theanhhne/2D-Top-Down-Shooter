@@ -11,6 +11,11 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyMovement))]
 public class ShooterEnemyBehaviour : MonoBehaviour
 {
+    // Sự kiện cho EnemyAbilitySFX (âm thanh kỹ năng)
+    public event System.Action AimStarted;
+    public event System.Action LockStarted;
+    public event System.Action Fired;
+
     private enum LaserState { Off, Aim, Locked, Beam }
 
     [Header("Khoảng cách")]
@@ -166,6 +171,7 @@ public class ShooterEnemyBehaviour : MonoBehaviour
         _cooldown = _fireCooldown;
         _aimDir = startDirection;
         SetLaser(LaserState.Aim);
+        AimStarted?.Invoke();
 
         float aimTime = Mathf.Max(_aimTime, _lockTime);
 
@@ -178,6 +184,7 @@ public class ShooterEnemyBehaviour : MonoBehaviour
             {
                 locked = true;
                 SetLaser(LaserState.Locked);
+                LockStarted?.Invoke();
                 if (_hasAttackTrigger) _animator.SetTrigger(_attackTrigger);
             }
 
@@ -201,6 +208,7 @@ public class ShooterEnemyBehaviour : MonoBehaviour
 
         // 2) Bắn: sát thương tức thì dọc theo tia, tia dày hiện thoáng qua.
         SetLaser(LaserState.Beam);
+        Fired?.Invoke();
         DealLaserDamage();
         yield return new WaitForSeconds(_beamDuration);
         SetLaser(LaserState.Off);

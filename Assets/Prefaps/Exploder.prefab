@@ -80,25 +80,106 @@ PrefabInstance:
       propertyPath: _damageAmount
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: fuseEvent.Path
+      value: event:/Enemy/Exploder/exploder_fuse
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: lungeEvent.Path
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: windupEvent.Path
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: explosionEvent.Path
+      value: event:/Enemy/Exploder/exploder_explosion
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: fuseEvent.Guid.Data1
+      value: -847618439
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: fuseEvent.Guid.Data2
+      value: 1304769797
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: fuseEvent.Guid.Data3
+      value: -589534066
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: fuseEvent.Guid.Data4
+      value: -859997996
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: lungeEvent.Guid.Data1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: lungeEvent.Guid.Data2
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: lungeEvent.Guid.Data3
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: lungeEvent.Guid.Data4
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: windupEvent.Guid.Data1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: windupEvent.Guid.Data2
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: windupEvent.Guid.Data3
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: windupEvent.Guid.Data4
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: explosionEvent.Guid.Data1
+      value: 1877455202
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: explosionEvent.Guid.Data2
+      value: 1265679265
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: explosionEvent.Guid.Data3
+      value: -1031343222
+      objectReference: {fileID: 0}
+    - target: {fileID: 8086937770910726008, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: explosionEvent.Guid.Data4
+      value: -320191173
+      objectReference: {fileID: 0}
     - target: {fileID: 8606174175086631903, guid: d904807fb59009a47b21329f7553dda6, type: 3}
       propertyPath: m_Name
       value: Exploder
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: -6478122236056839479, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+    - {fileID: 0}
+    - {fileID: 4561279477572851362, guid: d904807fb59009a47b21329f7553dda6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8606174175086631903, guid: d904807fb59009a47b21329f7553dda6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8938673674364459619}
+      addedObject: {fileID: 5985218174348310264}
   m_SourcePrefab: {fileID: 100100000, guid: d904807fb59009a47b21329f7553dda6, type: 3}
 --- !u!1 &354271606093425028 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8606174175086631903, guid: d904807fb59009a47b21329f7553dda6, type: 3}
   m_PrefabInstance: {fileID: 8324312333238760027}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8938673674364459619
+--- !u!114 &5985218174348310264
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -107,7 +188,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 354271606093425028}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cd6a4523daf9e34fb35ea3f8dd19c93, type: 3}
+  m_Script: {fileID: 11500000, guid: c6efc3257985bf24c8a25498d2f90679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExploderEnemyBehaviour
   _triggerRange: 2.2

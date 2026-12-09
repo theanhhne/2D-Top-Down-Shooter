@@ -8,6 +8,10 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyMovement))]
 public class ChargerEnemyBehaviour : MonoBehaviour
 {
+    // Sự kiện cho EnemyAbilitySFX (âm thanh kỹ năng)
+    public event System.Action WindupStarted;
+    public event System.Action LungeStarted;
+
     [Header("Điều kiện kích hoạt")]
     [SerializeField] private float _triggerRange = 7f;
     [SerializeField] private float _minTriggerRange = 2.5f;
@@ -100,6 +104,7 @@ public class ChargerEnemyBehaviour : MonoBehaviour
 
         if (_hasAttackTrigger) _animator.SetTrigger(_attackTrigger);
         ShowWarning(true);
+        WindupStarted?.Invoke();
 
         // 1) Gồng: bám theo player, ở _lockTime cuối thì khóa hướng.
         float t = 0f;
@@ -125,6 +130,7 @@ public class ChargerEnemyBehaviour : MonoBehaviour
         // 2) Lao thẳng theo hướng đã khóa.
         if (_attack != null) _attack.SetDamage(_lungeDamage);
         _lunging = true;
+        LungeStarted?.Invoke();
         float lungeTimer = 0f;
         while (lungeTimer < _lungeDuration && _lunging)
         {

@@ -106,14 +106,17 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8738345425058002461}
+      addedObject: {fileID: 730533463763418142}
+    - targetCorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 219390312829121332}
   m_SourcePrefab: {fileID: 100100000, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
 --- !u!1 &6866653190988315933 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
   m_PrefabInstance: {fileID: 9017870844636316154}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8738345425058002461
+--- !u!114 &730533463763418142
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,7 +125,70 @@ MonoBehaviour:
   m_GameObject: {fileID: 6866653190988315933}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ec138fb11525644681f526d40216099, type: 3}
+  m_Script: {fileID: 11500000, guid: a69ab5c47add8ab4c9b186dec9f8fb92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAbilitySFX
+  windupEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  lungeEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  fuseEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  explosionEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  aimEvent:
+    Guid:
+      Data1: -981750751
+      Data2: 1204608340
+      Data3: -1177791832
+      Data4: 411838897
+    Path: event:/Enemy/Shooter/shooter_aim
+  lockEvent:
+    Guid:
+      Data1: -754970337
+      Data2: 1161347017
+      Data3: -701276283
+      Data4: -1192619056
+    Path: event:/Enemy/Shooter/shooter_lock
+  fireEvent:
+    Guid:
+      Data1: 502192325
+      Data2: 1226456587
+      Data3: 94228117
+      Data4: -808958840
+    Path: event:/Enemy/Shooter/shooter_fire
+  player: {fileID: 0}
+  maxHearingDistance: 15
+--- !u!114 &219390312829121332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6866653190988315933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 467c9248e5e2c6d4c98d9c2c203db2b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShooterEnemyBehaviour
   _preferredDistance: 6
@@ -150,5 +216,5 @@ MonoBehaviour:
   _lockedColor: {r: 1, g: 0.1, b: 0.1, a: 1}
   _beamColor: {r: 1, g: 0.85, b: 0.85, a: 1}
   _sortingOrder: 50
-  _sortingLayerName: Bullet
+  _sortingLayerName: Enemy
   _attackTrigger: Attack

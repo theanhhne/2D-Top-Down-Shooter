@@ -10,6 +10,10 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyMovement))]
 public class ExploderEnemyBehaviour : MonoBehaviour
 {
+    // Sự kiện cho EnemyAbilitySFX (âm thanh kỹ năng)
+    public event System.Action FuseStarted;
+    public event System.Action Exploded;
+
     [Header("Kích hoạt ngòi")]
     [SerializeField] private float _triggerRange = 2.2f;
     [SerializeField] private float _fuseTime = 0.9f;
@@ -59,6 +63,7 @@ public class ExploderEnemyBehaviour : MonoBehaviour
         _originalColors = new Color[_renderers.Length];
         for (int i = 0; i < _renderers.Length; i++) _originalColors[i] = _renderers[i].color;
 
+        Debug.Log($"[EXPLODER DEBUG] AWAKE. pos={transform.position} player={(_player != null ? _player.name + " " + _player.position : "NULL")} t={Time.time:F2}", this);
         _health.OnDied.AddListener(HandleDied);
         ShowIndicator(false);
     }
@@ -82,8 +87,10 @@ public class ExploderEnemyBehaviour : MonoBehaviour
     private IEnumerator FuseRoutine()
     {
         _fusing = true;
+        Debug.Log($"[EXPLODER DEBUG] FUSE START. enemyPos={transform.position} playerPos={_player.position} dist={Vector2.Distance(_player.position, transform.position):F2} triggerRange={_triggerRange} t={Time.time:F2}", this);
         if (_hasAttackTrigger) _animator.SetTrigger(_attackTrigger);
         ShowIndicator(true);
+        FuseStarted?.Invoke();
 
         if (!_keepChasingDuringFuse)
         {
@@ -117,6 +124,7 @@ public class ExploderEnemyBehaviour : MonoBehaviour
     {
         if (_exploded) return;
         _exploded = true;
+        Debug.Log($"[EXPLODER DEBUG] EXPLODE (fuse xong). t={Time.time:F2}", this);
 
         DealExplosionDamage();
         _health.TakeDamage(float.MaxValue); // kích hoạt OnDied -> HandleDied dọn dẹp
@@ -124,6 +132,7 @@ public class ExploderEnemyBehaviour : MonoBehaviour
 
     private void DealExplosionDamage()
     {
+        Exploded?.Invoke();
         if (_explosionEffectPrefab != null)
         {
             Instantiate(_explosionEffectPrefab, transform.position, Quaternion.identity);
@@ -143,6 +152,7 @@ public class ExploderEnemyBehaviour : MonoBehaviour
     {
         if (_dead) return;
         _dead = true;
+        Debug.Log($"[EXPLODER DEBUG] DIED. fusing={_fusing} exploded={_exploded} t={Time.time:F2}\n{System.Environment.StackTrace}", this);
         StopAllCoroutines();
 
         // Bị giết khi chưa nổ -> nổ ngay tại chỗ.

@@ -27,6 +27,87 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1104
+--- !u!114 &-8759694485781065104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Enemy/Shooter/shooter_lock
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Enemy/Shooter/shooter_lock
+  Guid:
+    Data1: -754970337
+    Data2: 1161347017
+    Data3: -701276283
+    Data4: -1192619056
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 250
+--- !u!114 &-7091319149253578306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Enemy/Charger/charger_lunge
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Enemy/Charger/charger_lunge
+  Guid:
+    Data1: 442949884
+    Data2: 1223248629
+    Data3: 1422135186
+    Data4: -249759139
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 15
+  Length: 349
+--- !u!114 &-6847196825674251451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Enemy/Exploder/exploder_explosion
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Enemy/Exploder/exploder_explosion
+  Guid:
+    Data1: 1877455202
+    Data2: 1265679265
+    Data3: -1031343222
+    Data4: -320191173
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 15
+  Length: 1500
 --- !u!114 &-5803271580667934648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52,8 +133,35 @@ MonoBehaviour:
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
-  MaxDistance: 15
+  MaxDistance: 20
   Length: 5376
+--- !u!114 &-5110435802775744472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Enemy/Exploder/exploder_fuse
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Enemy/Exploder/exploder_fuse
+  Guid:
+    Data1: -847618439
+    Data2: 1304769797
+    Data3: -589534066
+    Data4: -859997996
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 15
+  Length: 900
 --- !u!114 &-5072008052903746281
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,6 +216,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 444
+--- !u!114 &-3927408300459987344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Enemy/Charger/charger_windup
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Enemy/Charger/charger_windup
+  Guid:
+    Data1: -782077951
+    Data2: 1276120073
+    Data3: 923747465
+    Data4: 1773772625
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 15
+  Length: 500
 --- !u!114 &-1334518563839925171
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,6 +270,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 888
+--- !u!114 &-769609122312759054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Enemy/Shooter/shooter_aim
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Enemy/Shooter/shooter_aim
+  Guid:
+    Data1: -981750751
+    Data2: 1204608340
+    Data3: -1177791832
+    Data4: 411838897
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 15
+  Length: 1399
 --- !u!114 &-83131345466553967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,10 +312,10 @@ MonoBehaviour:
   Path: FMODProject/2DTopDownShooter/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639317067268503822
+  lastModified: 639321664065341351
   FileSizes:
   - Name: Desktop
-    Value: 2476704
+    Value: 2518048
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -180,13 +342,20 @@ MonoBehaviour:
   - {fileID: 1129426841363931724}
   - {fileID: -5072008052903746281}
   - {fileID: 25935510324632988}
+  - {fileID: -3927408300459987344}
+  - {fileID: -8759694485781065104}
+  - {fileID: -769609122312759054}
+  - {fileID: -6847196825674251451}
+  - {fileID: -5110435802775744472}
+  - {fileID: 1928461758835938851}
+  - {fileID: -7091319149253578306}
   EditorParameters: []
   MasterBanks:
   - {fileID: -83131345466553967}
   StringsBanks:
   - {fileID: 6364501511238190349}
   cacheVersion: 132096
-  cacheTime: 639317067268524106
+  cacheTime: 639321664065359693
   SerializableEventsDict:
   - key: event:/Player/reload-gun-sound_CpHCnmK
     index: 0
@@ -206,6 +375,20 @@ MonoBehaviour:
     index: 7
   - key: event:/UI/universfield-click-button-140881
     index: 8
+  - key: event:/Enemy/Charger/charger_windup
+    index: 9
+  - key: event:/Enemy/Shooter/shooter_lock
+    index: 10
+  - key: event:/Enemy/Shooter/shooter_aim
+    index: 11
+  - key: event:/Enemy/Exploder/exploder_explosion
+    index: 12
+  - key: event:/Enemy/Exploder/exploder_fuse
+    index: 13
+  - key: event:/Enemy/Shooter/shooter_fire
+    index: 14
+  - key: event:/Enemy/Charger/charger_lunge
+    index: 15
 --- !u!114 &25935510324632988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,6 +443,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 7549
+--- !u!114 &1928461758835938851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Enemy/Shooter/shooter_fire
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Enemy/Shooter/shooter_fire
+  Guid:
+    Data1: 502192325
+    Data2: 1226456587
+    Data3: 94228117
+    Data4: -808958840
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 15
+  Length: 400
 --- !u!114 &3142829684511140271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329,8 +539,8 @@ MonoBehaviour:
   Path: FMODProject/2DTopDownShooter/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639317067268524106
+  lastModified: 639321664065359693
   FileSizes:
   - Name: Desktop
-    Value: 1326
+    Value: 1676
   Exists: 1

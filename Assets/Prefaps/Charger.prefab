@@ -102,14 +102,17 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -6478122236056839479}
+      addedObject: {fileID: 8086937770910726008}
+    - targetCorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4561279477572851362}
   m_SourcePrefab: {fileID: 100100000, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
 --- !u!1 &8606174175086631903 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2481106756387699943, guid: b011fea271e18b4469b0b5dd043d12b1, type: 3}
   m_PrefabInstance: {fileID: 6125437155262244664}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &-6478122236056839479
+--- !u!114 &8086937770910726008
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -118,7 +121,70 @@ MonoBehaviour:
   m_GameObject: {fileID: 8606174175086631903}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f47ac1d18e40774a87802c0da242334, type: 3}
+  m_Script: {fileID: 11500000, guid: a69ab5c47add8ab4c9b186dec9f8fb92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAbilitySFX
+  windupEvent:
+    Guid:
+      Data1: -782077951
+      Data2: 1276120073
+      Data3: 923747465
+      Data4: 1773772625
+    Path: event:/Enemy/Charger/charger_windup
+  lungeEvent:
+    Guid:
+      Data1: 442949884
+      Data2: 1223248629
+      Data3: 1422135186
+      Data4: -249759139
+    Path: event:/Enemy/Charger/charger_lunge
+  fuseEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  explosionEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  aimEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  lockEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  fireEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  player: {fileID: 0}
+  maxHearingDistance: 15
+--- !u!114 &4561279477572851362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8606174175086631903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ce34da390821f4b9129b6dddaa97bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChargerEnemyBehaviour
   _triggerRange: 7
