@@ -13,6 +13,11 @@ public class MainMenu : MonoBehaviour
         _sceneController.LoadScene("Game");
     }
 
+    public void OpenUpgrade()
+    {
+        _sceneController.LoadScene("Upgrade");
+    }
+
     public void Exit()
     {
         Application.Quit();
