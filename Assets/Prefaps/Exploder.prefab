@@ -20,6 +20,14 @@ PrefabInstance:
       propertyPath: _speed
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 3145142257134264931, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: _maxCoins
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3145142257134264931, guid: d904807fb59009a47b21329f7553dda6, type: 3}
+      propertyPath: _minCoins
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3704505166882784157, guid: d904807fb59009a47b21329f7553dda6, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8

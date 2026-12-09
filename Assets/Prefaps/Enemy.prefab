@@ -190,6 +190,7 @@ GameObject:
   - component: {fileID: 3363790256083415294}
   - component: {fileID: 2982446505040597489}
   - component: {fileID: -3734523404672589274}
+  - component: {fileID: 9125461194703652187}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -443,6 +444,18 @@ MonoBehaviour:
           m_StringArgument: OnDied
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 9125461194703652187}
+        m_TargetAssemblyTypeName: EnemyCoinDrop, Assembly-CSharp
+        m_MethodName: DropCoins
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 1
+          m_StringArgument: OnDied
+          m_BoolArgument: 0
+        m_CallState: 2
   OnDamaged:
     m_PersistentCalls:
       m_Calls:
@@ -585,6 +598,23 @@ MonoBehaviour:
   duration: 0.03
   timeScale: 0.05
   healthController: {fileID: 0}
+--- !u!114 &9125461194703652187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2481106756387699943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35f22a327bfa3ce47aa8c392d3f93ab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCoinDrop
+  _coinPrefab: {fileID: 2247524933403776140, guid: 5ff4d652b006f1c41bb6b7868e858e90, type: 3}
+  _dropChance: 1
+  _minCoins: 1
+  _maxCoins: 2
+  _scatterRadius: 0.5
 --- !u!1 &4009073966811962267
 GameObject:
   m_ObjectHideFlags: 0
