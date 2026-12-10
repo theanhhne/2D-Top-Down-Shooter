@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.04.00">
+	<object class="AudioFile" id="{65c5c672-b39b-4669-8ec9-1c49bfe8809e}">
+		<property name="assetPath">
+			<value>gameover.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>3.8879999999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{16369aa8-6ee4-473f-b2e3-4319ef580461}</destination>
+		</relationship>
+	</object>
+</objects>

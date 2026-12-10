@@ -43,6 +43,7 @@ public class GameOverUI : MonoBehaviour
 
     [Header("Âm thanh (tuỳ chọn)")]
     [SerializeField] private EventReference gameOverStinger;   // event:/SFX/GameOver
+    [SerializeField] private EventReference newBestSound;      // event:/SFX/NewBest ("uỳnh" khi badge nảy lên)
 
     private const string BestScoreKey = "best_score";
     private bool _busy;
@@ -131,6 +132,11 @@ public class GameOverUI : MonoBehaviour
         if (newBestBadge != null && isNewBest)
         {
             newBestBadge.SetActive(true);
+
+            // Phát đúng lúc badge bật lên (trước khi pop) để tiếng và hình khớp nhau
+            if (!newBestSound.IsNull)
+                RuntimeManager.PlayOneShot(newBestSound);
+
             yield return PopBadge(newBestBadge.transform);
         }
 

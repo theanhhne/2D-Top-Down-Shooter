@@ -52,6 +52,10 @@ public class EnemySFX : MonoBehaviour
 
     private void Update()
     {
+        // Người chơi đã chết: mob im lặng hết
+        if (GameManager.IsGameOver)
+            return;
+
         if (idleEvent.IsNull || player == null)
             return;
 
@@ -62,16 +66,16 @@ public class EnemySFX : MonoBehaviour
         soundTimer = soundInterval;
 
         if (IsInRange())
-            RuntimeManager.PlayOneShot(idleEvent, transform.position);
+            EnemyAudio.PlayOneShot(idleEvent, transform.position);
     }
 
     private void PlayDamageSound()
     {
-        if (damageEvent.IsNull)
+        if (GameManager.IsGameOver || damageEvent.IsNull)
             return;
 
         if (IsInRange())
-            RuntimeManager.PlayOneShot(damageEvent, transform.position);
+            EnemyAudio.PlayOneShot(damageEvent, transform.position);
     }
 
     private bool IsInRange()

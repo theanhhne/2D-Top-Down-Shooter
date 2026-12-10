@@ -14,8 +14,11 @@ public class GameManager : MonoBehaviour
 
     [Header("Game Over")]
     [SerializeField] private GameOverUI _gameOverUI;
+    [Tooltip("Bật: tắt hẳn nhạc nền (fade out) khi game over. Tắt: chỉ hạ nhỏ nhạc như trước.")]
+    [SerializeField] private bool _stopMusicOnGameOver = true;
+    [SerializeField] private float _musicFadeOutDuration = 1f;
     [Range(0f, 1f)]
-    [SerializeField] private float _musicDuckOnDeath = 0.25f;
+    [SerializeField] private float _musicDuckOnDeath = 0.25f;   // chỉ dùng khi tắt _stopMusicOnGameOver
     [SerializeField] private float _duckDuration = 0.5f;
 
     private void Awake()
@@ -30,10 +33,19 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
         IsGameOver = true;
 
-        // Hạ nhỏ nhạc nền ngay lúc chết, tiếng chết / stinger sẽ nổi lên rõ hơn
+        // Cắt sạch tiếng zombie / mob đang phát (kể cả tiếng đã bắt đầu trước lúc chết)
+        EnemyAudio.StopAll();
+
+        // Tắt nhạc nền ngay lúc chết để tiếng chết / stinger Game Over nổi lên rõ.
+        // Retry hay về Main Menu thì MusicPlayer của scene mới tự phát lại nhạc.
         MusicManager music = MusicManager.Instance;
         if (music != null)
-            music.SetDuck(_musicDuckOnDeath, _duckDuration);
+        {
+            if (_stopMusicOnGameOver)
+                music.FadeOut(_musicFadeOutDuration);
+            else
+                music.SetDuck(_musicDuckOnDeath, _duckDuration);
+        }
 
         Invoke(nameof(EndGame), _timeToWaitBeforeExit);
     }

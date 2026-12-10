@@ -95,6 +95,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinCollectableBehaviour
   _value: 1
+  _pickupEvent:
+    Guid:
+      Data1: -84232449
+      Data2: 1178119876
+      Data3: -1579195996
+      Data4: 1919686461
+    Path: event:/UI/coin-steal
 --- !u!114 &3093759037477740419
 MonoBehaviour:
   m_ObjectHideFlags: 0

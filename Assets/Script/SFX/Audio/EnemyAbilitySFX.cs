@@ -117,6 +117,13 @@ public class EnemyAbilitySFX : MonoBehaviour
     // Âm thanh đang phát bám theo enemy (Exploder vẫn đuổi theo trong lúc châm ngòi).
     private void LateUpdate()
     {
+        // Người chơi đã chết: cắt các âm thanh dài đang phát (gồng, ngòi, ngắm)
+        if (GameManager.IsGameOver)
+        {
+            StopAllTrackedImmediate();
+            return;
+        }
+
         UpdatePosition(_windupInstance);
         UpdatePosition(_fuseInstance);
         UpdatePosition(_aimInstance);
@@ -137,7 +144,7 @@ public class EnemyAbilitySFX : MonoBehaviour
     private void OnExploded()
     {
         StopTracked(ref _fuseInstance);
-        PlayOneShot(explosionEvent);
+        PlayOneShot(explosionEvent, false);
     }
 
     // ---------- Shooter ----------
@@ -148,23 +155,24 @@ public class EnemyAbilitySFX : MonoBehaviour
     private void OnFired()
     {
         StopTracked(ref _aimInstance);
-        PlayOneShot(fireEvent);
+        PlayOneShot(fireEvent, false);
     }
 
     // ---------- Helpers ----------
-    private void PlayOneShot(EventReference reference)
+    // cutOnGameOver = false: nổ / bắn tia có thể chính là cú giết người chơi, để nó nghe trọn vẹn
+    private void PlayOneShot(EventReference reference, bool cutOnGameOver = true)
     {
-        if (reference.IsNull || !IsInRange())
+        if (GameManager.IsGameOver || reference.IsNull || !IsInRange())
             return;
 
-        RuntimeManager.PlayOneShot(reference, transform.position);
+        EnemyAudio.PlayOneShot(reference, transform.position, cutOnGameOver);
     }
 
     private void StartTracked(EventReference reference, ref EventInstance instance)
     {
         StopTracked(ref instance);
 
-        if (reference.IsNull || !IsInRange())
+        if (GameManager.IsGameOver || reference.IsNull || !IsInRange())
             return;
 
         instance = RuntimeManager.CreateInstance(reference);
@@ -172,12 +180,13 @@ public class EnemyAbilitySFX : MonoBehaviour
         instance.start();
     }
 
-    private static void StopTracked(ref EventInstance instance)
+    private static void StopTracked(ref EventInstance instance,
+        FMOD.Studio.STOP_MODE mode = FMOD.Studio.STOP_MODE.ALLOWFADEOUT)
     {
         if (!instance.isValid())
             return;
 
-        instance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        instance.stop(mode);
         instance.release();
         instance.clearHandle();
     }
@@ -186,6 +195,13 @@ public class EnemyAbilitySFX : MonoBehaviour
     {
         if (instance.isValid())
             instance.set3DAttributes(RuntimeUtils.To3DAttributes(transform));
+    }
+
+    private void StopAllTrackedImmediate()
+    {
+        StopTracked(ref _windupInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
+        StopTracked(ref _fuseInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
+        StopTracked(ref _aimInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
     }
 
     private void StopAllTracked()

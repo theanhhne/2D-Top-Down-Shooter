@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9121097759323173654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/NewBest
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/NewBest
+  Guid:
+    Data1: 148572963
+    Data2: 1256195530
+    Data3: -779795037
+    Data4: 656714874
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 30
+  Length: 1000
 --- !u!114 &-8818387455651977712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,6 +216,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 45000
+--- !u!114 &-5062717395816473060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/coin-steal
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/coin-steal
+  Guid:
+    Data1: -84232449
+    Data2: 1178119876
+    Data3: -1579195996
+    Data4: 1919686461
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 580
 --- !u!114 &-4315718722751031612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,6 +270,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 444
+--- !u!114 &-4006752534042858035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/gameover
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/gameover
+  Guid:
+    Data1: -250633250
+    Data2: 1117686142
+    Data3: -823244406
+    Data4: 1866275281
+  Banks:
+  - {fileID: -83131345466553967}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 15
+  Length: 3200
 --- !u!114 &-3927408300459987344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,10 +393,10 @@ MonoBehaviour:
   Path: FMODProject/2DTopDownShooter/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639321664065341351
+  lastModified: 639325129430313099
   FileSizes:
   - Name: Desktop
-    Value: 2518048
+    Value: 2587200
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -349,13 +430,16 @@ MonoBehaviour:
   - {fileID: -5110435802775744472}
   - {fileID: 1928461758835938851}
   - {fileID: -7091319149253578306}
+  - {fileID: -4006752534042858035}
+  - {fileID: -5062717395816473060}
+  - {fileID: -9121097759323173654}
   EditorParameters: []
   MasterBanks:
   - {fileID: -83131345466553967}
   StringsBanks:
   - {fileID: 6364501511238190349}
   cacheVersion: 132096
-  cacheTime: 639321664065359693
+  cacheTime: 639325129430323250
   SerializableEventsDict:
   - key: event:/Player/reload-gun-sound_CpHCnmK
     index: 0
@@ -389,6 +473,12 @@ MonoBehaviour:
     index: 14
   - key: event:/Enemy/Charger/charger_lunge
     index: 15
+  - key: event:/UI/gameover
+    index: 16
+  - key: event:/UI/coin-steal
+    index: 17
+  - key: event:/UI/NewBest
+    index: 18
 --- !u!114 &25935510324632988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -415,7 +505,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 496
+  Length: 100
 --- !u!114 &1129426841363931724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -539,8 +629,8 @@ MonoBehaviour:
   Path: FMODProject/2DTopDownShooter/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639321664065359693
+  lastModified: 639325129430323250
   FileSizes:
   - Name: Desktop
-    Value: 1676
+    Value: 1806
   Exists: 1
