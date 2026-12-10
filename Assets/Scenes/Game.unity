@@ -6398,6 +6398,8 @@ MonoBehaviour:
   _timeToWaitBeforeExit: 3
   _sceneController: {fileID: 1744741384}
   _gameOverUI: {fileID: 2009818924}
+  _stopMusicOnGameOver: 1
+  _musicFadeOutDuration: 1
   _musicDuckOnDeath: 0.25
   _duckDuration: 0.5
 --- !u!4 &985643547
@@ -12814,6 +12816,13 @@ MonoBehaviour:
       Data3: -823244406
       Data4: 1866275281
     Path: event:/UI/gameover
+  newBestSound:
+    Guid:
+      Data1: 148572963
+      Data2: 1256195530
+      Data3: -779795037
+      Data4: 656714874
+    Path: event:/UI/NewBest
 --- !u!225 &2009818925
 CanvasGroup:
   m_ObjectHideFlags: 0
