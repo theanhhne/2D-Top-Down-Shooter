@@ -40,9 +40,9 @@ public class TutorialManager : MonoBehaviour
 
     private readonly string[] titles =
     {
-        "DI CHUYỂN",
-        "NGẮM VÀ BẮN",
-        "SỐNG SÓT",
+        "MOVE",
+        "AIM AND SHOOT",
+        "SURVIVE",
         "COLLECTABLE"
     };
 

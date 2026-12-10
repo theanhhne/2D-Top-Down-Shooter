@@ -5,8 +5,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// Gắn lên GameOverPanel (nên để panel TẮT sẵn trong Inspector).
+/// Gắn lên GameOverPanel (panel TẮT sẵn trong Inspector).
 /// GameManager gọi Show() sau khi người chơi chết.
+/// Tool "Tools/UI/Build Game Over Panel" dựng sẵn panel và nối mọi field bên dưới.
 public class GameOverUI : MonoBehaviour
 {
     [Header("Panel")]
@@ -14,20 +15,23 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private RectTransform window;        // khung giữa (để hiệu ứng "pop")
     [SerializeField] private float fadeDuration = 0.6f;
 
-    [Header("Texts")]
+    [Header("Texts (chỉ chứa SỐ, nhãn SCORE/WAVE/BEST/COINS là chữ cố định trong UI)")]
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text waveText;
     [SerializeField] private TMP_Text bestText;
-    [SerializeField] private GameObject newBestBadge;     // chữ/ảnh "NEW BEST!" (tuỳ chọn)
+    [SerializeField] private TMP_Text coinsText;          // "+186" = coin nhặt trong lượt này
+    [SerializeField] private GameObject newBestBadge;     // thanh vàng "NEW BEST!"
     [SerializeField] private float countDuration = 0.9f;
 
     [Header("Buttons")]
     [SerializeField] private Button retryButton;
+    [SerializeField] private Button upgradesButton;
     [SerializeField] private Button menuButton;
 
     [Header("Scene")]
     [SerializeField] private SceneController sceneController;
     [SerializeField] private string gameSceneName = "Game";
+    [SerializeField] private string upgradesSceneName = "Upgrade";
     [SerializeField] private string menuSceneName = "Main Menu";
 
     [Header("Dữ liệu")]
@@ -47,6 +51,7 @@ public class GameOverUI : MonoBehaviour
     {
         // Awake chạy ở lần SetActive(true) đầu tiên, trước khi Show() bắt đầu coroutine
         if (retryButton != null) retryButton.onClick.AddListener(() => GoTo(gameSceneName));
+        if (upgradesButton != null) upgradesButton.onClick.AddListener(() => GoTo(upgradesSceneName));
         if (menuButton != null) menuButton.onClick.AddListener(() => GoTo(menuSceneName));
 
         if (canvasGroup != null)
@@ -66,9 +71,11 @@ public class GameOverUI : MonoBehaviour
 
         int score = scoreController != null ? scoreController.Score : 0;
         int wave = waveManager != null ? waveManager.CurrentWave : 1;
+        int coins = RunStats.CoinsCollected;
 
-        int best = PlayerPrefs.GetInt(BestScoreKey, 0);
-        bool isNewBest = score > best;
+        int oldBest = PlayerPrefs.GetInt(BestScoreKey, 0);
+        int best = oldBest;
+        bool isNewBest = score > oldBest;
         if (isNewBest)
         {
             best = score;
@@ -79,14 +86,15 @@ public class GameOverUI : MonoBehaviour
         if (!gameOverStinger.IsNull)
             RuntimeManager.PlayOneShot(gameOverStinger);
 
-        StartCoroutine(ShowRoutine(score, wave, best, isNewBest));
+        StartCoroutine(ShowRoutine(score, wave, coins, oldBest, best, isNewBest));
     }
 
-    private IEnumerator ShowRoutine(int score, int wave, int best, bool isNewBest)
+    private IEnumerator ShowRoutine(int score, int wave, int coins, int oldBest, int best, bool isNewBest)
     {
         if (scoreText != null) scoreText.text = "0";
-        if (waveText != null) waveText.text = $"Wave {wave}";
-        if (bestText != null) bestText.text = $"Best: {best}";
+        if (waveText != null) waveText.text = wave.ToString();
+        if (bestText != null) bestText.text = oldBest.ToString();
+        if (coinsText != null) coinsText.text = "+0";
         if (newBestBadge != null) newBestBadge.SetActive(false);
 
         canvasGroup.blocksRaycasts = true;   // chặn click xuyên xuống game
@@ -105,26 +113,46 @@ public class GameOverUI : MonoBehaviour
         canvasGroup.alpha = 1f;
         if (window != null) window.localScale = baseScale;
 
-        // 2) Đếm điểm chạy lên
-        if (scoreText != null)
+        // 2) Điểm và coin chạy lên cùng lúc
+        t = 0f;
+        while (t < countDuration)
         {
-            t = 0f;
-            while (t < countDuration)
-            {
-                t += Time.unscaledDeltaTime;
-                float p = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / countDuration), 3f); // ease-out
-                scoreText.text = Mathf.RoundToInt(score * p).ToString();
-                yield return null;
-            }
-            scoreText.text = score.ToString();
+            t += Time.unscaledDeltaTime;
+            float p = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / countDuration), 3f); // ease-out
+            if (scoreText != null) scoreText.text = Mathf.RoundToInt(score * p).ToString();
+            if (coinsText != null) coinsText.text = "+" + Mathf.RoundToInt(coins * p);
+            yield return null;
         }
+        if (scoreText != null) scoreText.text = score.ToString();
+        if (coinsText != null) coinsText.text = "+" + coins;
+        if (bestText != null) bestText.text = best.ToString();
 
-        if (newBestBadge != null) newBestBadge.SetActive(isNewBest);
+        // 3) Badge NEW BEST nảy lên
+        if (newBestBadge != null && isNewBest)
+        {
+            newBestBadge.SetActive(true);
+            yield return PopBadge(newBestBadge.transform);
+        }
 
         canvasGroup.interactable = true;
 
-        // 3) Đóng băng game (zombie đứng im) - nút vẫn bấm được vì UI dùng unscaled time
+        // 4) Đóng băng game (zombie đứng im) - nút vẫn bấm được vì UI dùng unscaled time
         Time.timeScale = 0f;
+    }
+
+    private IEnumerator PopBadge(Transform badge)
+    {
+        const float duration = 0.25f;
+        Vector3 baseScale = badge.localScale;
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.unscaledDeltaTime;
+            float p = Mathf.Clamp01(t / duration);
+            badge.localScale = baseScale * Mathf.LerpUnclamped(1.4f, 1f, EaseOutBack(p));
+            yield return null;
+        }
+        badge.localScale = baseScale;
     }
 
     private void GoTo(string sceneName)
@@ -133,7 +161,7 @@ public class GameOverUI : MonoBehaviour
         _busy = true;
 
         canvasGroup.interactable = false;
-        Time.timeScale = 1f;   // BẮT BUỘC trả lại, nếu không Main Menu sẽ bị đứng
+        Time.timeScale = 1f;   // BẮT BUỘC trả lại, nếu không scene kế tiếp sẽ bị đứng
 
         if (sceneController != null)
             sceneController.LoadScene(sceneName);   // có fade; nhạc được MusicManager crossfade

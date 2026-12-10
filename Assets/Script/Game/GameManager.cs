@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         IsGameOver = false;
+        RunStats.Reset();   // coin nhặt trong lượt mới bắt đầu từ 0
     }
 
     // Đã được nối sẵn vào HealthController.OnDied của Player trong scene -> không cần nối lại
