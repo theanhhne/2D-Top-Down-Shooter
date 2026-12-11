@@ -6046,6 +6046,7 @@ MonoBehaviour:
   timeBetweenWaves: 3
   startingWave: 1
   waveUI: {fileID: 897337803}
+  logWaveCountCheck: 1
 --- !u!4 &834861333
 Transform:
   m_ObjectHideFlags: 0
@@ -11301,63 +11302,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1607441002}
   m_CullTransparentMesh: 1
---- !u!1001 &1636314112
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.073822
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3.440155
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3677870619072095949, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8867946402075372336, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
-      propertyPath: m_Name
-      value: Gun Upgrade Collectable
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5400a24938297c74e982f16f3bd86dfe, type: 3}
 --- !u!1 &1668975021
 GameObject:
   m_ObjectHideFlags: 0
@@ -15260,4 +15204,3 @@ SceneRoots:
   - {fileID: 1497730304}
   - {fileID: 1752257845}
   - {fileID: 1405606452}
-  - {fileID: 1636314112}
