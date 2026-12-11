@@ -35,10 +35,16 @@ public class WaveManager : MonoBehaviour
     [Header("Wave Settings")]
     [SerializeField, Min(0f)] private float timeBetweenWaves = 3f;
     [SerializeField, Min(1)] private int startingWave = 1;
+
     [Header("Wave UI")]
     [SerializeField] private WaveUI waveUI;
 
+    [Header("Debug")]
+    [Tooltip("Cuối mỗi wave, ghi log so sánh số quái đã sinh với số quái dự kiến.")]
+    [SerializeField] private bool logWaveCountCheck = true;
+
     public int CurrentWave => currentWave;
+
     public int RemainingEnemies
     {
         get
@@ -66,6 +72,10 @@ public class WaveManager : MonoBehaviour
     private int aliveEnemies;
     private bool waitingForNextWave;
     private bool bossSpawned;
+
+    // Đếm để đảm bảo mỗi wave sinh đủ số quái theo kế hoạch.
+    private int expectedThisWave;
+    private int spawnedThisWave;
 
     private void Start()
     {
@@ -141,32 +151,39 @@ public class WaveManager : MonoBehaviour
         return bossEveryWaves > 0 && wave % bossEveryWaves == 0;
     }
 
-   private void StartNextWave()
-{
-    if (currentWave == 0)
-        currentWave = startingWave - 1;
+    private void StartNextWave()
+    {
+        if (currentWave == 0)
+            currentWave = startingWave - 1;
 
-    currentWave++;
-    if (waveUI != null)
-{
-    waveUI.ShowWave(currentWave, IsBossWave(currentWave));
-}
-    aliveEnemies = 0;
-    bossSpawned = false;
+        currentWave++;
 
-    int normalCount = GetNormalEnemyCount(currentWave);
-    int strongCount = GetStrongMobCount(currentWave);
+        if (waveUI != null)
+        {
+            waveUI.ShowWave(currentWave, IsBossWave(currentWave));
+        }
 
-    Debug.Log(
-        $"Wave {currentWave} started | Normal: {normalCount} | " +
-        $"Strong: {strongCount} | Boss wave: {IsBossWave(currentWave)}"
-    );
+        aliveEnemies = 0;
+        bossSpawned = false;
+        spawnedThisWave = 0;
 
-    StartSpawners(normalSpawners, normalCount);
-    StartSpawners(strongMobSpawners, strongCount);
-    StartSpecialRules(currentWave);
-    RefreshRemainingUI();
-}
+        int normalCount = GetNormalEnemyCount(currentWave);
+        int strongCount = GetStrongMobCount(currentWave);
+
+        Debug.Log(
+            $"Wave {currentWave} started | Normal: {normalCount} | " +
+            $"Strong: {strongCount} | Boss wave: {IsBossWave(currentWave)}"
+        );
+
+        // Mỗi spawner tự chọn vị trí ngẫu nhiên khắp map cho từng con quái,
+        // nên chỉ cần chia đúng tổng số lượng cho các spawner.
+        StartSpawners(normalSpawners, normalCount);
+        StartSpawners(strongMobSpawners, strongCount);
+        int specialCount = StartSpecialRules(currentWave);
+
+        expectedThisWave = normalCount + strongCount + specialCount;
+        RefreshRemainingUI();
+    }
 
     // ---------- Special Enemy Rules ----------
 
@@ -218,9 +235,12 @@ public class WaveManager : MonoBehaviour
         }
     }
 
-    private void StartSpecialRules(int wave)
+    // Trả về tổng số mob đặc biệt của wave này.
+    private int StartSpecialRules(int wave)
     {
-        if (specialRules == null) return;
+        if (specialRules == null) return 0;
+
+        int total = 0;
 
         foreach (SpecialEnemyRule rule in specialRules)
         {
@@ -229,7 +249,10 @@ public class WaveManager : MonoBehaviour
             int count = rule.GetCount(wave);
             Debug.Log($"Wave {wave} | {rule.label}: {count}");
             StartSpawners(rule.spawners, count);
+            total += count;
         }
+
+        return total;
     }
 
     private bool AnySpecialSpawning()
@@ -286,6 +309,7 @@ public class WaveManager : MonoBehaviour
         }
     }
 
+    // Chia đúng totalEnemies cho các spawner (tổng luôn bằng totalEnemies, phần dư chia lần lượt).
     private void StartSpawners(EnemySpawner[] spawners, int totalEnemies)
     {
         int baseCount = totalEnemies / spawners.Length;
@@ -301,6 +325,7 @@ public class WaveManager : MonoBehaviour
     public void RegisterEnemySpawned()
     {
         aliveEnemies++;
+        spawnedThisWave++;
     }
 
     public void OnEnemyDied(EnemyWaveMember enemy)
@@ -324,6 +349,7 @@ public class WaveManager : MonoBehaviour
 
         foreach (EnemySpawner spawner in strongMobSpawners)
             if (spawner.IsSpawning) return;
+
         if (bossSpawner.IsSpawning) return;
         if (AnySpecialSpawning()) return;
         if (aliveEnemies > 0) return;
@@ -335,6 +361,7 @@ public class WaveManager : MonoBehaviour
             float bossDamage = bossBaseDamage + (milestone - 1) * bossDamagePerMilestone;
 
             bossSpawned = true;
+            expectedThisWave++;
 
             Debug.Log(
                 $"Boss Round {currentWave} | HP: {bossHealth} | " +
@@ -349,23 +376,40 @@ public class WaveManager : MonoBehaviour
         waitingForNextWave = true;
         StartCoroutine(NextWaveAfterDelay());
     }
+
     public void NotifyBossSpawned()
-{
-    if (waveUI != null)
     {
-        waveUI.ShowBossWarning();
-        Debug.Log("BOSS WARNING CALLED");
+        if (waveUI != null)
+        {
+            waveUI.ShowBossWarning();
+        }
+        else
+        {
+            Debug.LogError("WaveUI chưa được gán trong WaveManager!");
+        }
     }
-    else
-    {
-        Debug.LogError("WaveUI chưa được gán trong WaveManager!");
-    }
-}
+
     private IEnumerator NextWaveAfterDelay()
     {
         waitingForNextWave = true;
 
-        Debug.Log($"Wave {currentWave} completed!");
+        if (logWaveCountCheck)
+        {
+            if (spawnedThisWave == expectedThisWave)
+            {
+                Debug.Log($"Wave {currentWave} completed! Đã sinh đủ {spawnedThisWave}/{expectedThisWave} quái.");
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"Wave {currentWave} completed nhưng số quái đã sinh = {spawnedThisWave}, " +
+                    $"dự kiến = {expectedThisWave}. Kiểm tra Enemy Prefab của spawner.", this);
+            }
+        }
+        else
+        {
+            Debug.Log($"Wave {currentWave} completed!");
+        }
 
         yield return new WaitForSeconds(timeBetweenWaves);
 

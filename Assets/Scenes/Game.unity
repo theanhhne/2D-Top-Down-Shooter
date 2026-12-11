@@ -1612,7 +1612,7 @@ MonoBehaviour:
     icon: {fileID: -833136153054429002, guid: c730674a6a9d7f317241887a5b3cc560, type: 3}
     accent: {r: 0.49019608, g: 0.84705883, b: 0.41568628, a: 1}
   pauseGame: 1
-  forceShowEveryTime: 1
+  forceShowEveryTime: 0
   fadeDuration: 0.15
   popDuration: 0.25
 --- !u!1 &214865065
@@ -11801,7 +11801,7 @@ MonoBehaviour:
   nextButton: {fileID: 49151008}
   skipButton: {fileID: 118071629}
   enableTutorial: 1
-  forceShowTutorial: 1
+  forceShowTutorial: 0
   nextLabel: Next
   finishLabel: Finish
 --- !u!1001 &1744741383

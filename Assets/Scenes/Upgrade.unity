@@ -875,7 +875,7 @@ MonoBehaviour:
   _debugRoot: {fileID: 1417012717}
   _debugAddCoinsButton: {fileID: 1419786212}
   _debugResetButton: {fileID: 1272605532}
-  _showDebug: 1
+  _showDebug: 0
   _debugCoinAmount: 100
 --- !u!4 &203733245
 Transform:
