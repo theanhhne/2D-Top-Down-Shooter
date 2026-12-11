@@ -12,6 +12,9 @@ public class MultiShotCollectableBehaviour : MonoBehaviour, ICollectableBehaviou
         if (playerShoot != null)
         {
             playerShoot.AddBullets(_extraBullets);
+
+            if (BoosterPopupUI.Instance != null)
+                BoosterPopupUI.Instance.Notify(BoosterType.MultiShot, "+" + _extraBullets + " BULLET");
         }
     }
 }

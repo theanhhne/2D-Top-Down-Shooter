@@ -50,6 +50,7 @@ public class PauseMenu : MonoBehaviour
     public void OpenPauseMenu()
 {
     if (GameManager.IsGameOver) return;
+    if (BoosterPopupUI.IsOpen) return;   // đang hiện pop-up booster
     if (isPaused || isLoadingScene)
         return;
 

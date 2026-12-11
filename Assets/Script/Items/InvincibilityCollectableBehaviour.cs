@@ -15,5 +15,8 @@ public class InvincibilityCollectableBehaviour : MonoBehaviour, ICollectableBeha
     {
         var invincibilityController = player.GetComponent<InvincibilityController>();
         invincibilityController.StartInvincibility(_invincibilityDuration, _invincibilityColor, _numberOfFlashes);
+
+        if (BoosterPopupUI.Instance != null)
+            BoosterPopupUI.Instance.Notify(BoosterType.Invincibility, _invincibilityDuration.ToString("0.#") + " SEC");
     }
 }

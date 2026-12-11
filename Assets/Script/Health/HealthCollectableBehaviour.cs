@@ -7,5 +7,8 @@ public class HealthCollectableBehaviour : MonoBehaviour, ICollectableBehaviour
     public void OnCollected(GameObject player)
     {
         player.GetComponent<HealthController>().AddHealth(_healthAmount);
+
+        if (BoosterPopupUI.Instance != null)
+            BoosterPopupUI.Instance.Notify(BoosterType.Health, "+" + _healthAmount.ToString("0.#") + " HP");
     }
 }

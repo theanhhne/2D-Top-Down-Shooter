@@ -31,6 +31,9 @@ public class AmmoCollectableBehaviour : MonoBehaviour, ICollectableBehaviour
         {
             playerShoot.AddAmmo(_ammoAmount);
             playerShoot.PlayReloadSound();
+
+            if (BoosterPopupUI.Instance != null)
+                BoosterPopupUI.Instance.Notify(BoosterType.Ammo, "+" + _ammoAmount + " AMMO");
         }
     }
 }

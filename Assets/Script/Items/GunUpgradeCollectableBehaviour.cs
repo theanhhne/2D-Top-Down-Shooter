@@ -12,6 +12,9 @@ public class GunUpgradeCollectableBehaviour : MonoBehaviour, ICollectableBehavio
         if (playerShoot != null)
         {
             playerShoot.IncreaseMaxBullets(_maxBulletIncrease);
+
+            if (BoosterPopupUI.Instance != null)
+                BoosterPopupUI.Instance.Notify(BoosterType.GunUpgrade, "MAX +" + _maxBulletIncrease);
         }
     }
 }

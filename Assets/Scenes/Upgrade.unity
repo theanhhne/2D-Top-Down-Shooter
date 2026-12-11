@@ -2469,6 +2469,7 @@ GameObject:
   - component: {fileID: 889318953}
   - component: {fileID: 889318952}
   - component: {fileID: 889318954}
+  - component: {fileID: 889318955}
   m_Layer: 0
   m_Name: BackButton
   m_TagString: Untagged
@@ -2578,6 +2579,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &889318955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889318950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5810101f0251e764a95e17f8b2eeef03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
+  clickEvent:
+    Guid:
+      Data1: -1947591264
+      Data2: 1161316671
+      Data3: 1201173940
+      Data4: -1451940355
+    Path: event:/UI/universfield-click-button-140881
 --- !u!1 &967461910
 GameObject:
   m_ObjectHideFlags: 0
@@ -5313,6 +5333,7 @@ GameObject:
   - component: {fileID: 2008393251}
   - component: {fileID: 2008393250}
   - component: {fileID: 2008393252}
+  - component: {fileID: 2008393253}
   m_Layer: 0
   m_Name: PlayButton
   m_TagString: Untagged
@@ -5422,6 +5443,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2008393253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008393248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5810101f0251e764a95e17f8b2eeef03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSFX
+  clickEvent:
+    Guid:
+      Data1: -1947591264
+      Data2: 1161316671
+      Data3: 1201173940
+      Data4: -1451940355
+    Path: event:/UI/universfield-click-button-140881
 --- !u!1 &2052568000
 GameObject:
   m_ObjectHideFlags: 0
